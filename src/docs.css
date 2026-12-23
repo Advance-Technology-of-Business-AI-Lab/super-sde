@@ -1,0 +1,8 @@
+:root {
+  --sl-font: "Times New Roman", serif;
+  --sl-color-accent: #388768;
+}
+:root[data-theme="light"] {
+  --sl-color-bg: #f7f6ef;
+  --sl-color-accent-high: #134f3b;
+}
