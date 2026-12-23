@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '42e8d27e3e42059168aca68729a11810e7333228795674d0a0a1ec6429b9deff' && github.event.head_commit.message == 'Publish Super SDE v0.1 to GitHub Pages once'))
         with:
           path: dist
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '42e8d27e3e42059168aca68729a11810e7333228795674d0a0a1ec6429b9deff' && github.event.head_commit.message == 'Publish Super SDE v0.1 to GitHub Pages once')) && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -54,5 +54,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - id: deploy
         uses: actions/deploy-pages@v4
