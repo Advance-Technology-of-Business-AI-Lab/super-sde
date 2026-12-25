@@ -13,7 +13,7 @@ export default defineConfig({
       },
       customCss: ["./src/docs.css"],
       pagefind: false,
-      sidebar: [{ slug: "review" }],
+      sidebar: [],
     }),
   ],
 });

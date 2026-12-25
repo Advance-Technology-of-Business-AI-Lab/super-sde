@@ -16,11 +16,10 @@ Open the local URL printed by Astro. For live editing use npm run dev. To disabl
 
 ## Structure
 
-- src/pages/index.astro loads the TypeScript navigator. The eight views use URL fragments, so direct links such as #zh/atlas/4 survive static hosting. JavaScript is required for the interactive portal.
+- src/pages/index.astro loads the TypeScript navigator. The five views use URL fragments, so direct links such as #zh/atlas/4 survive static hosting. JavaScript is required for the interactive portal.
 - src/data.ts contains paired English and Chinese fields in this order: domain, topics, question, method, evidence, project name, official URL and paired reference titles. The project name and URL are shared.
-- src/content/docs contains Starlight guides at review/ and zh/review/. The single-file preview embeds a summary and omits the separate Starlight reader.
-- src/ledger.ts models one client in memory. No payment, persistent order, account or network request is made by the simulation.
-- src/sequence.ts draws the same-key retry. The homepage knot is a parametric illustration.
+- The portal includes Home, Manifesto, Atlas, RFCs and Community. Retired Handbook, Lab and Landscape links return to the homepage.
+- The homepage knot is a parametric illustration.
 
 ## Release
 

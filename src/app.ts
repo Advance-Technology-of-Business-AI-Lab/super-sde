@@ -1,5 +1,3 @@
-import { Ledger } from "./ledger";
-import { sequence } from "./sequence";
 import { rows, principles } from "./data";
 import { draw } from "./figure";
 const app = document.querySelector<HTMLElement>("#app")!;
@@ -7,9 +5,6 @@ const ids = [
   "",
   "manifesto",
   "atlas",
-  "handbook",
-  "lab",
-  "landscape",
   "rfcs",
   "community",
 ];
@@ -29,6 +24,10 @@ function render() {
   if (zh) path.shift();
   const l = Number(zh),
     t = (a: string, b: string) => (zh ? b : a);
+  if (["handbook", "lab", "landscape"].includes(path[0])) {
+    location.replace("#" + (zh ? "zh/" : ""));
+    return;
+  }
   const page = Math.max(0, ids.indexOf(path[0])),
     i = Number(path[1]) - 1,
     r = rows[i];
@@ -38,9 +37,6 @@ function render() {
         "首页",
         "宣言",
         "能力图谱",
-        "工程手册",
-        "工程实验室",
-        "技术生态",
         "提案",
         "社区",
       ]
@@ -48,9 +44,6 @@ function render() {
         "Home",
         "Manifesto",
         "Atlas",
-        "Handbook",
-        "Lab",
-        "Landscape",
         "RFCs",
         "Community",
       ];
@@ -59,11 +52,8 @@ function render() {
     titles[0],
     t("The Manifesto", "工程宣言"),
     atlas,
-    t("Engineering Handbook", "工程手册"),
-    t("Engineering Lab", "工程实验室"),
-    titles[5],
     t("Requests for Comments", "意见征集"),
-    titles[7],
+    titles[4],
   ][page];
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = page ? name + " · Super SDE" : "Super SDE Initiative";
@@ -102,29 +92,12 @@ function render() {
       grid;
   if (page === 3)
     body =
-      `<p class="lead">${t("Field notes for design reviews", "设计评审笔记")}</p>` +
-      rows
-        .map(
-          (d, j) =>
-            `<details><summary>${d[4 + l]}</summary><p>${d[6 + l]}</p><p>${d[8 + l]}</p>${source(d)}<p><a href="${link("atlas/" + (j + 1))}">${d[l]} →</a></p></details>`,
-        )
-        .join("") +
-      `<h2>${t("Review a retry policy", "重试策略评审")}</h2><p>${t("Commit the order and its replayable result together. Drop the response after commit and replay the same request concurrently. Verify one order ID, one durable row and an explicit conflict for changed input. Check external charges separately.", "将订单与可重放结果一起提交。提交后丢弃响应，并发重放相同请求。确认只有一个订单 ID 和一行持久化记录，修改输入后应返回冲突。外部扣款需要另行核对。")}</p><div class="actions"><a class="primary" href="${link("lab")}">${t("Try the lab", "打开实验")} →</a>${location.protocol === "file:" || document.body.hasAttribute("data-offline") ? "" : `<a href="./${zh ? "zh/" : ""}review/">${t("Full Starlight guide", "完整 Starlight 指南")} ↗</a>`}</div>`;
-  if (page === 4)
-    body = `<h2>${t("01 / The missing acknowledgment", "01 / 丢失的响应")}</h2><p>${t("The first order commits, but the response never arrives. Replay the same payload and observe the simulated order ledger.", "第一笔订单已提交，响应却丢失了。重放相同内容，观察模拟订单台账。")}</p>
- 
-<label>${t("Retry policy", "重试策略")}　<select><option>${t("Reuse request key", "复用请求键")}</option><option>${t("Generate a new key", "生成新请求键")}</option></select></label>
- <div class="actions"><button class="primary" id="retry">${t("Retry request", "重试请求")} ↻</button><button id="reset">${t("Reset", "重置")}</button></div><pre aria-live="polite"></pre><h2>${t("Replay with the same key", "复用请求键的时序")}</h2>${sequence(zh)}<p>${t("This in-memory model assumes atomic uniqueness per account. It does not simulate concurrent transactions, key expiry or third-party payments.", "内存模型假设账号内唯一约束原子生效。未模拟并发事务、键过期和第三方支付。")}</p>${source(rows[1])}`;
-  if (page === 5)
-    body = `<input type="search" aria-label="${titles[5]}" placeholder="${t("Search by project or domain", "按项目或领域查找")}"><div id="results"></div>`;
-  if (page === 6)
-    body =
       `<small>${t("DRAFT / RFC 0001", "草案 / RFC 0001")}</small>` +
       section(
         t("Evidence for Atlas entries", "图谱条目的证据要求"),
         t(
-          "Proposed rule: every entry includes a failure case, a repeatable check and a primary reference. Try the rule on the retry lab. Would another reviewer know which result would disprove the claim?",
-          "建议每个条目包含失败案例、可重复的检查和一手参考资料。以重试实验为例，另一位评审者能否指出哪种结果会推翻结论？",
+          "Proposed rule: every entry includes a failure case, a repeatable check and a primary reference. Apply the rule to an Atlas entry. Would another reviewer know which result would disprove the claim?",
+          "建议每个条目包含失败案例、可重复的检查和一手参考资料。以能力图谱条目为例，另一位评审者能否指出哪种结果会推翻结论？",
         ),
       ) +
       section(
@@ -135,7 +108,7 @@ function render() {
         ),
       ) +
       `<a class="primary" download="RFC.md" href="data:text/plain;charset=utf-8,${encodeURIComponent(t("# Title\nDraft\n## Problem\n## Proposal\n## Alternatives\n## Evidence\n## Risks and rollback\n## Decision", "# 标题\n草案\n## 问题\n## 方案\n## 备选项\n## 证据\n## 风险与回滚\n## 决策"))}">${t("Download RFC template", "下载 RFC 模板")} ↓</a>`;
-  if (page === 7)
+  if (page === 4)
     body =
       `<p class="lead">${t("The initiative is in draft. The source package is the starting point for contributions.", "倡议处于草案阶段，可从源码包开始参与。")}</p>` +
       [
@@ -174,55 +147,6 @@ function render() {
     draw(canvas);
     document.getElementById("rotate")!.onclick = () =>
       draw(canvas, (a += 0.35));
-  }
-  if (page === 5) {
-    const q = document.querySelector("input")!,
-      run = () => {
-        document.getElementById("results")!.innerHTML =
-          rows
-            .filter((d) =>
-              d.join(" ").toLowerCase().includes(q.value.trim().toLowerCase()),
-            )
-            .map((d) => section(d[l], source(d)))
-            .join("") || t("No matches", "无匹配结果");
-      };
-    q.oninput = run;
-    run();
-  }
-  if (page === 4) {
-    const select = document.querySelector("select")!,
-      log = document.querySelector("pre")!;
-    let ledger = new Ledger();
-    function update(key: string) {
-      const { keys, attempts: n } = ledger;
-      log.textContent =
-        t("Attempts", "请求次数") +
-        " " +
-        n +
-        "  /  " +
-        t("Orders", "订单数") +
-        " " +
-        keys.size +
-        "\n" +
-        key +
-        " → #" +
-        (Array.from(keys).indexOf(key) + 1) +
-        "  ·  " +
-        (keys.size === 1
-          ? t("One order", "单笔订单")
-          : t("Duplicate orders", "重复订单"));
-    }
-    document.getElementById("retry")!.onclick = () => {
-      update(ledger.retry(select.selectedIndex === 1));
-    };
-    select.onchange = () => {
-      ledger = new Ledger();
-      update("K1");
-    };
-    document.getElementById("reset")!.onclick = () => {
-      select.dispatchEvent(new Event("change"));
-    };
-    update("K1");
   }
   window.scrollTo(0, 0);
 }
