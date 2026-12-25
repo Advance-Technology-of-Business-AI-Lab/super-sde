@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == 'eb1aed4e95097b8957c8fed5a7e9e3a92206cc3acdd0418e705e53670094ad7a' && github.event.head_commit.message == 'Remove Handbook Lab and Landscape pages and publish update'))
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         with:
           path: dist
   publish:
     needs: build
-    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == 'eb1aed4e95097b8957c8fed5a7e9e3a92206cc3acdd0418e705e53670094ad7a' && github.event.head_commit.message == 'Remove Handbook Lab and Landscape pages and publish update')) && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
