@@ -15,6 +15,6 @@ const html = read("index.html")
     /<noscript>.*?<\/noscript>/,
     "<noscript>Enable JavaScript to explore Super SDE.</noscript>",
   );
-if (!html.includes("Trefoil knot mesh") || !html.includes("<style>"))
+if (!html.includes("THE CAPABILITY TESSERACT") || !html.includes("<style>"))
   throw Error("Run a root build first");
 writeFileSync("preview.html", html);

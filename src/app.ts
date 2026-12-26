@@ -1,154 +1,223 @@
-import { rows, principles } from "./data";
-import { draw } from "./figure";
+import { axes, positions, principles, references } from "./concept/content";
+import { vertices, edges, project } from "./concept/model";
 const app = document.querySelector<HTMLElement>("#app")!;
-const ids = [
-  "",
-  "manifesto",
-  "atlas",
-  "rfcs",
-  "community",
-];
-const icons = [
-  "M3 3H21V21H3Z M7 7H17V17H7Z M9 0V3M15 0V3M9 21V24M15 21V24M0 9H3M0 15H3M21 9H24M21 15H24",
-  "M8 5L1 12L8 19M16 5L23 12L16 19M14 2L10 22",
-  "M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17",
-  "M12 1L22 7V17L12 23L2 17V7Z M2 7L12 13L22 7M12 13V23M12 1V13",
-  "M9 2H15V8H9Z M1 16H7V22H1ZM17 16H23V22H17ZM12 8V12M4 16V12H20V16",
-  "M2 3H22V21H2ZM2 9H22M9 9V21",
-  "M12 2L21 5V12Q21 18 12 23Q3 18 3 12V5Z M7 12L11 16L17 9",
-  "M4 2H10V8H4ZM4 16H10V22H4ZM16 2H22V8H16ZM7 8V16M19 8Q19 14 7 14",
-];
+const repo =
+  "https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde";
+const code = (i: number) =>
+  vertices[i].map((v) => (v > 0 ? "1" : "0")).join("");
+let cancel = () => {};
 function render() {
-  let path = location.hash.slice(1).split("/"),
-    zh = path[0] === "zh";
-  if (zh) path.shift();
-  const l = Number(zh),
+  cancel();
+  const zh =
+      new URLSearchParams(location.search).get("lang") === "zh" ||
+      location.hash.startsWith("#zh"),
+    lang = Number(zh),
     t = (a: string, b: string) => (zh ? b : a);
-  if (["handbook", "lab", "landscape"].includes(path[0])) {
-    location.replace("#" + (zh ? "zh/" : ""));
-    return;
-  }
-  const page = Math.max(0, ids.indexOf(path[0])),
-    i = Number(path[1]) - 1,
-    r = rows[i];
-  const link = (s = "", cn = zh) => "#" + (cn ? "zh/" : "") + s;
-  const titles = zh
-    ? [
-        "首页",
-        "宣言",
-        "能力图谱",
-        "提案",
-        "社区",
-      ]
-    : [
-        "Home",
-        "Manifesto",
-        "Atlas",
-        "RFCs",
-        "Community",
-      ];
-  const atlas = t("Capability Atlas", "能力图谱");
-  const name = [
-    titles[0],
-    t("The Manifesto", "工程宣言"),
-    atlas,
-    t("Requests for Comments", "意见征集"),
-    titles[4],
-  ][page];
+  let selected = 15,
+    yaw = 0.58,
+    pitch = -0.38,
+    fourth = 0.2,
+    auto = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    frame = 0,
+    previous = 0,
+    visible = true;
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = page ? name + " · Super SDE" : "Super SDE Initiative";
-  const nav = ids
-    .map((k, j) =>
-      j
-        ? `<a href="${link(k)}" ${page === j ? 'aria-current="page"' : ""}>${titles[j]}</a>`
-        : "",
-    )
-    .join("");
-  const grid = `<div class="grid">${rows.map((d, j) => `<a class="domain" href="${link("atlas/" + (j + 1))}"><small>0${j + 1}</small><svg viewBox="-1 -1 26 26" aria-hidden="true"><path d="${icons[j]}"/></svg><div><strong>${d[l]}</strong><span>${d[2 + l]}</span></div><b>↗</b></a>`).join("")}</div>`;
-  const source = (d: string[]) =>
-    `<a class="source" href="${d[11]}" target="_blank" rel="noopener">${d[10]} · ${d[12 + l]} ↗</a>`;
-  const section = (h: string, p: string) =>
-    `<article><h2>${h}</h2><p>${p}</p></article>`;
-  const intro = `<div class="intro"><small>0${page} / SUPER SDE</small><h1>${name}</h1></div>`;
-  let body = "";
-  if (!page)
-    body = `<section class="hero"><div class="copy"><small><i></i>${t("OPEN ENGINEERING INITIATIVE", "开放工程倡议")}　/　V0.1</small>
- <h1>${t("Engineering beyond<br><em>implementation.</em>", "超越代码实现的<br><em>工程能力。</em>")}</h1>
- <p>${t("An open framework for software engineers to build, verify and operate AI-assisted systems.", "面向软件工程师的开放能力框架，探索如何构建、验证和运行 AI 辅助的软件系统。")}</p>
- <div class="actions"><a class="primary" href="${link("atlas")}">${t("Explore the Atlas", "浏览能力图谱")}　→</a><a class="under" href="${link("manifesto")}">${t("Read the Manifesto", "阅读宣言")} ↗</a></div></div>
- <figure><div class="plot"><canvas aria-label="${t("Trefoil knot mesh", "三叶结网格")}"></canvas></div><figcaption><small>${t("FIG. 01　/　TREFOIL KNOT", "图 01　/　三叶结")}</small><button id="rotate" aria-label="${t("Rotate figure", "旋转图形")}">↻</button></figcaption></figure></section>
- <div class="heading"><h2>${atlas}</h2><small>${t("08 ENGINEERING DOMAINS", "八个工程领域")}</small></div>${grid}`;
-  if (page === 1)
-    body =
-      `<p class="lead">${t("A Super Software Development Engineer combines technical depth and AI assistance with responsibility for what reaches users. This is a working definition, open to revision.", "Super SDE 指具备专业深度、善用 AI 并对交付结果负责的软件开发工程师。这一定义仍在讨论中。")}</p>` +
-      principles
-        .map((d, j) => section("0" + (j + 1) + "　" + d[l], d[l + 2]))
-        .join("");
-  if (page === 2)
-    body =
-      (r
-        ? `<div class="detail"><small>0${i + 1} / 08</small><h2>${r[l]}</h2><p class="lead">${r[4 + l]}</p><p>${r[6 + l]}</p><p><strong>${t("Evidence", "验证材料")}</strong>　${r[8 + l]}</p>${source(r)}<div class="actions"><a href="${link("atlas")}">← ${t("All domains", "所有领域")}</a><a href="${link("atlas/" + (((i + 1) % 8) + 1))}">${t("Next", "下一个")} →</a></div></div>`
-        : `<p>${t("Choose a domain to inspect a design question, a method and the evidence to collect.", "选择一个领域，查看设计问题、验证步骤和交付材料。")}</p>`) +
-      grid;
-  if (page === 3)
-    body =
-      `<small>${t("DRAFT / RFC 0001", "草案 / RFC 0001")}</small>` +
-      section(
-        t("Evidence for Atlas entries", "图谱条目的证据要求"),
-        t(
-          "Proposed rule: every entry includes a failure case, a repeatable check and a primary reference. Apply the rule to an Atlas entry. Would another reviewer know which result would disprove the claim?",
-          "建议每个条目包含失败案例、可重复的检查和一手参考资料。以能力图谱条目为例，另一位评审者能否指出哪种结果会推翻结论？",
-        ),
-      ) +
-      section(
-        t("Open question", "待讨论"),
-        t(
-          "For a qualitative study, can an anonymized observation protocol replace an executable test? Record objections and alternatives before accepting the proposal.",
-          "对于定性研究，匿名观察方案能否代替可执行测试？采纳前需记录异议和替代方案。",
-        ),
-      ) +
-      `<a class="primary" download="RFC.md" href="data:text/plain;charset=utf-8,${encodeURIComponent(t("# Title\nDraft\n## Problem\n## Proposal\n## Alternatives\n## Evidence\n## Risks and rollback\n## Decision", "# 标题\n草案\n## 问题\n## 方案\n## 备选项\n## 证据\n## 风险与回滚\n## 决策"))}">${t("Download RFC template", "下载 RFC 模板")} ↓</a>`;
-  if (page === 4)
-    body =
-      `<p class="lead">${t("The initiative is in draft. The source package is the starting point for contributions.", "倡议处于草案阶段，可从源码包开始参与。")}</p>` +
-      [
-        [
-          "01 / Reproduce",
-          "01 / 复现",
-          "Run npm ci, npm test and npm run dev. Pick one Atlas question and record the smallest failing example.",
-          "运行 npm ci、npm test 和 npm run dev。选一个图谱问题，记录最小失败用例。",
-        ],
-        [
-          "02 / Propose",
-          "02 / 提案",
-          "Edit both languages in src/data.ts. For changes to the framework, copy rfcs/template.md and include a counterexample.",
-          "在 src/data.ts 同步修改双语内容。修改框架时复制 rfcs/template.md，补充反例。",
-        ],
-        [
-          "03 / Review",
-          "03 / 评审",
-          "Share a patch with reproduction steps for independent review. Remove secrets and personal data. Keep critique specific to the evidence.",
-          "提供补丁和复现步骤，供他人独立评审。移除密钥及个人信息，针对证据讨论。",
-        ],
-      ]
-        .map((d) => section(d[l], d[l + 2]))
-        .join("") +
-      `<a href="${link("rfcs")}">${t("Read the draft RFC", "查看提案草案")} →</a>`;
-  app.innerHTML = `<header><a class="brand" href="${link()}"><svg viewBox="0 0 32 32"><path d="M0 9L16 0L32 9L16 18ZM0 15L4 13L16 20L28 13L32 15L16 24ZM0 21L4 19L16 26L28 19L32 21L16 30Z"/></svg>Super SDE</a><nav>${nav}</nav><a class="lang" href="${link(ids[page] + (page === 2 && r ? "/" + (i + 1) : ""), !zh)}">${zh ? "EN" : "中文"} ⇄</a><button id="menu" aria-expanded="false" aria-label="${t("Menu", "菜单")}">☰</button></header><main>${page ? intro : ""}${body}</main><footer><a href="${link()}">Super SDE Initiative</a><small>${t("WORKING DRAFT", "讨论稿")} / V0.1</small></footer>`;
-  const menu = document.getElementById("menu")!;
-  menu.onclick = () =>
-    menu.setAttribute(
-      "aria-expanded",
-      String(document.querySelector("nav")!.classList.toggle("open")),
-    );
-  if (!page) {
-    const canvas = document.querySelector("canvas")!;
-    let a = 0;
-    draw(canvas);
-    document.getElementById("rotate")!.onclick = () =>
-      draw(canvas, (a += 0.35));
+  document.title = "SuperEngineer — SuperOne / An open engineering concept";
+  const glyph =
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 11L20 2L36 11V29L20 38L4 29ZM13 16L20 12L27 16V24L20 28L13 24ZM4 11L13 16M20 2V12M36 11L27 16M36 29L27 24M20 38V28M4 29L13 24M13 16L20 20L27 16M20 20V28"/></svg>';
+  app.innerHTML = `<a class="skip" href="#concept">${t("Skip to concept", "跳到概念正文")}</a><header><a href="#concept" class="brand">${glyph}<span>SUPER<span class="brand-one">ONE</span><small>THE SUPERENGINEER INITIATIVE</small></span></a><nav aria-label="${t("Main navigation", "主导航")}"><a href="#concept">${t("The concept", "概念")}</a><a href="#hyperspace">${t("Capability space", "能力空间")}</a><a href="#notes">${t("Research notes", "研究注记")}</a></nav><div class="header-end"><button id="language">${zh ? "EN" : "中"} <span>↗</span></button><a class="source-link" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+ <main><div class="edition"><span><i class="live"></i>${t("AN OPEN CONCEPT IN SOFTWARE ENGINEERING", "软件工程开放概念提案")}</span><span>CONCEPT PAPER 001　/　V0.2</span></div>
+ <section class="hero" id="concept"><div class="hero-text"><div class="eyebrow">HUMAN JUDGMENT × MACHINE INTELLIGENCE</div><h1>Super<span>Engineer<span class="period">.</span></span></h1><p class="hero-statement">${t("One mind.<br>Multiple dimensions.", "一个主体。<br>多维工程能力。")}</p><p class="hero-description">${t("A proposed model of the engineer who connects systems understanding, AI collaboration, lifecycle ownership and problem framing.", "连接系统理解、AI 协作、交付责任与问题定义，我们尝试用四个维度描述未来工程师。")}</p><a href="#hyperspace" class="enter">${t("Enter the capability space", "进入能力空间")} <span>↘</span></a><div class="hero-note"><span>SUPERONE</span><p>${t("The visual study of SuperEngineer.<br>A working concept, open to discussion.", "SuperEngineer 的可视化探索。<br>一个可供讨论、持续修订的工作概念。")}</p></div></div>
+ <div class="instrument" id="hyperspace"><div class="figure-head"><span>FIG. 01　/　THE CAPABILITY TESSERACT</span><span class="telemetry"><i class="live"></i><span id="motion-state"></span></span></div><div class="viewport"><div class="coordinate top-left">S · A · O · P<br>ℝ⁴ → ℝ³ → ℝ²</div><div class="coordinate top-right">16 VERTICES<br>32 CONNECTIONS</div><svg id="space" viewBox="0 0 900 650" role="group" aria-label="${t("Interactive tesseract. Drag to rotate; select a numbered vertex to inspect its capability combination.", "交互式超立方体，拖动旋转，选择编号顶点查看能力组合。")}"><defs><radialGradient id="halo"><stop stop-color="#4ae6cf" stop-opacity=".11"/><stop offset="1" stop-color="#4ae6cf" stop-opacity="0"/></radialGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="450" cy="325" r="290" fill="url(#halo)"/><g class="guides" aria-hidden="true"><path d="M80 325H820M450 55V595"/><ellipse cx="450" cy="325" rx="330" ry="245"/><circle cx="450" cy="325" r="200"/></g><g id="edges"></g><g id="vertices"></g></svg><div class="figure-bottom"><span>${t("DRAG TO ROTATE · SELECT A VERTEX", "拖动旋转 · 点选顶点")}</span><span>t = <b id="rotation-value">0.20</b> rad</span></div></div><div class="instrument-controls"><button id="motion"></button><button id="reset">${t("Reset view", "重置视角")} ↺</button><label for="fourth">${t("4D rotation", "四维旋转")}</label><input id="fourth" type="range" min="0" max="628" value="20" aria-label="${t("Rotation in the systems and problem-framing plane", "系统理解与问题定义平面的旋转角度")}"/></div><div class="figure-caption"><b>Q₄</b><p>${t("Each vertex combines four capability scopes. Edges change one scope at a time. The projection is geometric; the capability interpretation is our proposal.", "每个顶点对应四种能力范围的组合，每条边只改变一种范围。投影遵循几何规则，能力含义由本提案定义。")}</p></div></div></section>
+ <section class="inspector" aria-label="${t("Selected capability combination", "已选能力组合")}"><div class="selection-header"><div><div class="eyebrow">${t("SELECTED POSITION", "当前能力位置")} <span id="position-code"></span></div><h2 id="position-title"></h2><p id="position-summary" aria-live="polite"></p></div><div class="coordinates"><span>v ∈ {−1, +1}⁴</span><strong id="tuple"></strong><small>${t("Illustrative scope, qualitative model", "示意性能力范围 · 定性模型")}</small></div></div><div class="axis-grid">${axes.map((a, j) => `<article class="axis"><div class="axis-name"><span class="axis-letter">${a.key}</span><h3>${zh ? a.zh : a.en}</h3><span>0${j + 1}</span></div><div class="scope-toggle" role="group" aria-label="${zh ? a.zh : a.en}"><button data-axis="${j}" data-value="0">${a.low[lang]}</button><button data-axis="${j}" data-value="1">${a.high[lang]}</button></div><p>${a.detail[lang]}</p><details><summary>${t("A question to examine", "一个可检验的问题")} ↗</summary><p>${a.proof[lang]}</p></details></article>`).join("")}</div><details class="positions"><summary>${t("Browse all 16 positions", "浏览全部 16 个位置")} <span>+</span></summary><div class="position-grid">${positions.map((p, i) => `<button data-position="${i}"><span>${code(i)}</span>${p[lang]} <b>↗</b></button>`).join("")}</div></details></section>
+ <section class="abstract" id="definition"><div class="section-label">01 / ${t("WORKING DEFINITION", "工作定义")}</div><div><h2>${t("An expanded scope<br>of engineering agency.", "扩展工程师的<br>行动与责任范围。")}</h2><p class="definition">${t("A SuperEngineer uses technical depth and AI collaboration to frame consequential problems, shape coherent systems and take responsibility for their delivery and evolution.", "SuperEngineer 以技术深度和 AI 协作能力定义值得解决的问题，构建连贯的系统，并对系统的交付与演进承担责任。")}</p><p>${t("The proposal treats these capabilities as connected dimensions. Their expression depends on the task, the team and the environment. Movement through the space represents a change in scope.", "本提案将这些能力视为相互联系的维度。能力如何发挥，取决于任务、团队和环境。在空间中的移动，表示职责范围发生变化。")}</p><div class="equation"><span>𝒞 = S × A × O × P</span><small>${t("Cartesian product of four qualitative dimensions. No numerical performance score is implied.", "四个定性维度的笛卡尔积，不表示数值化的绩效得分。")}</small></div></div></section>
+ <section class="principles"><div class="section-label">02 / ${t("THREE COMMITMENTS", "三项原则")}</div><div class="principle-list">${principles.map((p) => `<article><span>${p[0]}</span><div><h3>${p[1 + lang]}</h3><p>${p[3 + lang]}</p></div></article>`).join("")}</div></section>
+ <section class="notes" id="notes"><div class="section-label">03 / ${t("RESEARCH NOTES", "研究注记")}</div><div><h2>${t("A proposition.<br>An invitation to examine it.", "提出一种可能。<br>邀请你一起审视。")}</h2><div class="note-columns"><article><h3>${t("Why a hypercube?", "为什么是超立方体？")}</h3><p>${t("A tesseract has four independent coordinate directions, 16 vertices and 32 edges. It offers a compact way to inspect combinations and adjacent changes. The two poles of an axis describe contrasting scopes; real work also occupies the continuum between them.", "四维超立方体包含四条独立坐标方向、16 个顶点和 32 条边。它可以紧凑地呈现组合及相邻变化。轴两端描述不同的范围，实际工作也分布在两端之间的连续空间。")}</p></article><article><h3>${t("What remains open?", "哪些问题仍然开放？")}</h3><p>${t("The choice of axes, their independence and the labels for each position remain proposals. The model has no psychometric or predictive validation. Position labels describe scenarios and do not establish job titles or levels.", "坐标轴的选择、独立性和位置命名仍属提案。模型尚无心理测量学或预测效度验证。位置名称用于描述情境，并不构成职级体系。")}</p></article></div><h3 class="refs-title">${t("Related reading", "相关阅读")}</h3><p class="reference-note">${t("These sources inform the geometry and engineering context. They do not introduce or validate the SuperEngineer model.", "以下资料提供几何与工程背景，并未提出或验证 SuperEngineer 模型。")}</p><ol class="references">${references.map((r) => `<li><span>[${r[0]}]</span><div><small>${r[1]}</small><a href="${r[3]}" target="_blank" rel="noopener">${r[2]} ↗</a><p>${r[4 + lang]}</p></div></li>`).join("")}</ol></div></section>
+ <section class="invitation"><span class="section-label">OPEN QUESTION / 001</span><h2>${t("What changes when an engineer<br>can orchestrate intelligence?", "当工程师可以编排智能，<br>能力的边界会如何改变？")}</h2><p>${t("Challenge an axis. Suggest a different interpretation. Open an issue with your argument.", "质疑一个维度，提出另一种解释。欢迎在 GitHub Issue 中展开你的观点。")}</p><a class="enter" href="${repo}/issues/new?title=SuperEngineer%20concept%20discussion" target="_blank" rel="noopener">${t("Discuss the concept on GitHub", "在 GitHub 讨论这个概念")} ↗</a></section>
+ </main><footer><span>SUPERONE <span class="muted">/</span> SUPERENGINEER</span><span>${t("A conceptual proposal by", "概念提案来自")} <a href="https://github.com/Advance-Technology-of-Business-AI-Lab">Advance Technology of Business AI Lab</a></span><a href="${repo}">SOURCE ↗</a></footer>`;
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const svg = $("#space") as unknown as SVGSVGElement;
+  const ns = "http://www.w3.org/2000/svg";
+  const lines = edges.map(() => {
+    const e = document.createElementNS(ns, "line");
+    $("#edges").appendChild(e);
+    return e;
+  });
+  const nodes = vertices.map((_, i) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.classList.add("vertex");
+    g.innerHTML = `<circle class="hit" r="23"/><circle class="node-aura" r="11"/><circle class="node" r="4"/><text x="13" y="-10">${code(i)}</text>`;
+    g.addEventListener("click", () => choose(i));
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        choose(i);
+      }
+    });
+    $("#vertices").appendChild(g);
+    return g;
+  });
+  function choose(i: number) {
+    selected = i;
+    update();
+    paint();
   }
-  window.scrollTo(0, 0);
+  function update() {
+    $("#position-code").textContent = " / " + code(selected);
+    $("#position-title").textContent = positions[selected][lang];
+    $("#tuple").textContent =
+      "(" +
+      vertices[selected].map((v) => (v > 0 ? "+1" : "−1")).join(", ") +
+      ")";
+    $("#position-summary").textContent =
+      selected === 15
+        ? t(
+            "The proposed synthesis: reason across systems, orchestrate AI, own the lifecycle and define the problem.",
+            "本提案的综合位置：跨系统思考、编排 AI、承担全周期责任，并定义问题。",
+          )
+        : t(
+            "A scenario combining the four scopes below. Select a pole to move along one dimension.",
+            "这个情境由下面四种能力范围组合而成。选择轴的另一端，沿对应维度移动。",
+          );
+    for (const b of app.querySelectorAll<HTMLButtonElement>("[data-axis]")) {
+      const j = Number(b.dataset.axis),
+        value = Number(b.dataset.value);
+      b.setAttribute(
+        "aria-pressed",
+        String(Number(Boolean(selected & (1 << j))) === value),
+      );
+    }
+    for (const b of app.querySelectorAll<HTMLButtonElement>("[data-position]"))
+      b.setAttribute(
+        "aria-pressed",
+        String(Number(b.dataset.position) === selected),
+      );
+    nodes.forEach((n, i) => {
+      n.classList.toggle("selected", i === selected);
+      n.setAttribute("aria-pressed", String(i === selected));
+      n.setAttribute("aria-label", code(i) + " " + positions[i][lang]);
+    });
+  }
+  function paint() {
+    const points = vertices.map((v) => project(v, yaw, pitch, fourth));
+    lines.forEach((line, j) => {
+      const [a, b] = edges[j];
+      line.setAttribute("x1", String(points[a].x));
+      line.setAttribute("y1", String(points[a].y));
+      line.setAttribute("x2", String(points[b].x));
+      line.setAttribute("y2", String(points[b].y));
+      line.classList.toggle("connected", a === selected || b === selected);
+      line.style.opacity = String(
+        a === selected || b === selected
+          ? 0.95
+          : Math.max(
+              0.12,
+              Math.min(0.5, 0.3 + (points[a].z + points[b].z) * 0.05),
+            ),
+      );
+    });
+    nodes.forEach((node, i) => {
+      node.setAttribute(
+        "transform",
+        `translate(${points[i].x},${points[i].y})`,
+      );
+    });
+    $("#rotation-value").textContent = fourth.toFixed(2);
+  }
+  function motion() {
+    $("#motion").textContent = auto
+      ? t("Pause rotation Ⅱ", "暂停旋转 Ⅱ")
+      : t("Resume rotation ▷", "继续旋转 ▷");
+    $("#motion").setAttribute("aria-pressed", String(auto));
+    $("#motion-state").textContent = auto ? "ROTATING IN 4D" : "STATIC VIEW";
+  }
+  const slider = $("#fourth") as HTMLInputElement;
+  slider.oninput = () => {
+    auto = false;
+    fourth = Number(slider.value) / 100;
+    motion();
+    paint();
+  };
+  $("#motion").onclick = () => {
+    auto = !auto;
+    motion();
+  };
+  $("#reset").onclick = () => {
+    yaw = 0.58;
+    pitch = -0.38;
+    fourth = 0.2;
+    slider.value = "20";
+    auto = false;
+    motion();
+    paint();
+  };
+  for (const b of app.querySelectorAll<HTMLButtonElement>("[data-axis]"))
+    b.onclick = () => {
+      const bit = 1 << Number(b.dataset.axis);
+      choose(Number(b.dataset.value) ? selected | bit : selected & ~bit);
+    };
+  for (const b of app.querySelectorAll<HTMLButtonElement>("[data-position]"))
+    b.onclick = () => choose(Number(b.dataset.position));
+  $("#language").onclick = () => {
+    const u = new URL(location.href);
+    if (zh) u.searchParams.delete("lang");
+    else u.searchParams.set("lang", "zh");
+    u.hash = "concept";
+    history.replaceState(null, "", u);
+    render();
+  };
+  let pointer: { x: number; y: number; id: number } | null = null;
+  svg.addEventListener("pointerdown", (e) => {
+    if ((e.target as Element).closest(".vertex")) return;
+    pointer = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    svg.setPointerCapture(e.pointerId);
+    auto = false;
+    motion();
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!pointer) return;
+    yaw += (e.clientX - pointer.x) * 0.007;
+    pitch += (e.clientY - pointer.y) * 0.007;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    paint();
+  });
+  const end = () => {
+    pointer = null;
+  };
+  svg.addEventListener("pointerup", end);
+  svg.addEventListener("pointercancel", end);
+  function animate(now: number) {
+    if (auto && visible) {
+      const dt = Math.min(now - (previous || now), 40);
+      fourth = (fourth + dt * 0.00012) % (Math.PI * 2);
+      slider.value = String(Math.round(fourth * 100));
+      paint();
+    }
+    previous = now;
+    frame = requestAnimationFrame(animate);
+  }
+  const onVisibility = () => {
+    visible = !document.hidden;
+    previous = 0;
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  update();
+  paint();
+  motion();
+  frame = requestAnimationFrame(animate);
+  cancel = () => {
+    cancelAnimationFrame(frame);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
 }
-window.addEventListener("hashchange", render);
+// Migrate the previous Chinese fragment route to a language query before anchor navigation.
+if (location.hash.startsWith("#zh")) {
+  const u = new URL(location.href);
+  u.searchParams.set("lang", "zh");
+  u.hash = "concept";
+  history.replaceState(null, "", u);
+}
 render();

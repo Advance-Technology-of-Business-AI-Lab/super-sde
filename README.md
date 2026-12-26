@@ -1,30 +1,52 @@
-# Super SDE Initiative · 0.1
+# SuperEngineer / SuperOne · v0.2
 
-**Super Software Development Engineer** · Engineering beyond implementation.\n\nAn English-first, bilingual draft framework for software engineering with AI. No affiliation with the projects referenced. The proposed domains are open to revision.
+One mind. Multiple dimensions.
 
-## Local review
+SuperEngineer is a proposed engineering concept connecting systems understanding, AI collaboration, lifecycle ownership and problem framing. SuperOne is its interactive visual exploration.
 
-Use Node.js 24 and npm. Run these commands in the extracted directory.
+**[Explore the concept](https://advance-technology-of-business-ai-lab.github.io/super-sde/)** · **[中文](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh)** · [Concept and model notes](docs/CONCEPT.md)
+
+The model is a working proposal with no validated scoring scheme. Its four axes and sixteen scenario labels are open to discussion. Related sources supply background and do not validate or endorse the model.
+
+## Explore
+
+Rotate a four-dimensional hypercube. Select one of sixteen vertices or change a capability scope. Inspect its four coordinates and read the working definition, commitments and references. Keyboard users can tab to a vertex and press Enter or Space. The position index provides an alternative to the moving figure. Pause, reset and reduced-motion support are included.
+
+## Develop
+
+Use Node.js 24 and npm.
 
     npm ci
+    npm run dev
+
+Open the local URL printed by Astro. For production checks run these commands with ASTRO_TELEMETRY_DISABLED=1 set in your environment.
+
     npm run check
     npm test
     npm run build
     npm run preview
 
-Open the local URL printed by Astro. For live editing use npm run dev. To disable CLI telemetry locally set ASTRO_TELEMETRY_DISABLED=1 in your shell. Regenerate the portable preview with node scripts/offline.mjs after a root build.
+Run node scripts/offline.mjs after a root build to create preview.html. This portable preview includes the same model and bilingual content.
 
-## Structure
+## Source
 
-- src/pages/index.astro loads the TypeScript navigator. The five views use URL fragments, so direct links such as #zh/atlas/4 survive static hosting. JavaScript is required for the interactive portal.
-- src/data.ts contains paired English and Chinese fields in this order: domain, topics, question, method, evidence, project name, official URL and paired reference titles. The project name and URL are shared.
-- The portal includes Home, Manifesto, Atlas, RFCs and Community. Retired Handbook, Lab and Landscape links return to the homepage.
-- The homepage knot is a parametric illustration.
+- src/concept/model.ts implements vertices, edges, four-dimensional rotation and perspective projection.
+- src/concept/content.ts defines the four axes, sixteen position labels, commitments and references in English and Chinese.
+- src/app.ts connects the model to the page and its controls.
+- src/style.css contains the responsive visual design.
+- scripts/model.test.mjs checks topology, rotation invariance, finite projections and content coverage.
+- docs/CONCEPT.md records the design rationale, interpretation and limitations.
 
-## Release
+The portal uses static Astro output with TypeScript and SVG. Starlight remains installed for compatibility with the original project. The old guide URLs return to the homepage. The old portal's navigation fragments are retired.
 
-No deployment is required for review. Once authorized, configure Pages to use GitHub Actions in repository Settings. The workflow checks pull requests and main pushes. Publication requires a manual workflow_dispatch on main with publish enabled. Check the github-pages environment and restrict deployment to main. The workflow derives the base from the repository name for default github.io hosting. Custom domains require explicit SITE_URL and BASE_PATH changes. After release, check both reader URLs and #zh/atlas/4. To roll back, revert the change on main, revalidate and manually publish again.
+## Deployment
 
-[Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) · [Starlight internationalization](https://starlight.astro.build/guides/i18n/) · [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+GitHub Pages hosts the site at /super-sde/. The workflow derives SITE_URL and BASE_PATH from the repository for standard github.io hosting. Pull requests and main pushes validate. Future publication is manual through workflow_dispatch on main with publish enabled. Pages must use GitHub Actions as its publishing source. Custom domains need an explicit configuration change.
 
-Code uses Apache-2.0. Original editorial content uses CC BY 4.0. See LICENSE and CONTENT-LICENSE.md. See CONTRIBUTING.md and GOVERNANCE.md before proposing changes.
+To roll back, revert the change on main, validate and publish that revision manually.
+
+## Discussion and licensing
+
+[Open a concept discussion](https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde/issues/new?title=SuperEngineer%20concept%20discussion) with an argument, counterexample or alternative axis. Read CONTRIBUTING.md for source changes.
+
+Code uses Apache-2.0. Original editorial material uses CC BY 4.0. External sources retain their own terms. See LICENSE and CONTENT-LICENSE.md. SuperEngineer and SuperOne are working names and name clearance has not been assessed.
