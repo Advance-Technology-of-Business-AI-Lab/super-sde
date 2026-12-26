@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '285c29c9634b97cdef21bfb6d9a7ff2f90f894b91648032e94714d54ec96e99d' && github.event.head_commit.message == 'Publish named hypercube capabilities with expandable definitions'))
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         with:
           path: dist
   publish:
     needs: build
-    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '285c29c9634b97cdef21bfb6d9a7ff2f90f894b91648032e94714d54ec96e99d' && github.event.head_commit.message == 'Publish named hypercube capabilities with expandable definitions')) && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
