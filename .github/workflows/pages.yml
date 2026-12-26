@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '557cadaf750607baeb3ef8e9b78f65e3f606820a259718e35e3f32c53ddb1aac' && github.event.head_commit.message == 'Publish SuperEngineer concept with interactive four-dimensional capability space'))
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         with:
           path: dist
   publish:
     needs: build
-    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '557cadaf750607baeb3ef8e9b78f65e3f606820a259718e35e3f32c53ddb1aac' && github.event.head_commit.message == 'Publish SuperEngineer concept with interactive four-dimensional capability space')) && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
