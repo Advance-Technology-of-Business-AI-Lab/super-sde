@@ -37,3 +37,32 @@ test("every vertex has a bilingual name and every axis has two scopes", () => {
     ),
   );
 });
+
+test("tesseract has 24 square faces with four vertices and four edges each", async () => {
+  const { faces } = await import("../src/concept/model.ts");
+  assert.equal(faces.length, 24);
+  assert.equal(
+    new Set(faces.map((f) => [...f].sort((a, b) => a - b).join(","))).size,
+    24,
+  );
+  for (const face of faces) {
+    assert.equal(new Set(face).size, 4);
+    for (let i = 0; i < 4; i++)
+      assert.ok(
+        edges.some(
+          ([a, b]) =>
+            (a === face[i] && b === face[(i + 1) % 4]) ||
+            (b === face[i] && a === face[(i + 1) % 4]),
+        ),
+      );
+  }
+});
+
+test("appearance uses explicit URL choice before saved preference, with an academic default", async () => {
+  const { resolveTheme } = await import("../src/concept/theme.ts");
+  assert.equal(resolveTheme(null, null), "academic");
+  assert.equal(resolveTheme("academic", "technology"), "academic");
+  assert.equal(resolveTheme("technology", "academic"), "technology");
+  assert.equal(resolveTheme(null, "technology"), "technology");
+  assert.equal(resolveTheme("invalid", "invalid"), "academic");
+});

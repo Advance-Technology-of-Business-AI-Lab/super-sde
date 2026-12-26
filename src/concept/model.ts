@@ -40,3 +40,11 @@ export function project(
     z: xyz[2],
   };
 }
+// Six choices of varying coordinates, four assignments of the remaining coordinates.
+export const faces: number[][] = [];
+for (let a = 0; a < 4; a++)
+  for (let b = a + 1; b < 4; b++)
+    for (let v = 0; v < 16; v++) {
+      if (v & (1 << a) || v & (1 << b)) continue;
+      faces.push([v, v ^ (1 << a), v ^ (1 << a) ^ (1 << b), v ^ (1 << b)]);
+    }

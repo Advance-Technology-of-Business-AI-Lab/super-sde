@@ -1,11 +1,22 @@
+import { resolveTheme, THEME_KEY, type Theme } from "./concept/theme";
 import { axes, positions, principles, references } from "./concept/content";
-import { vertices, edges, project } from "./concept/model";
+import { vertices, edges, faces, project } from "./concept/model";
 const app = document.querySelector<HTMLElement>("#app")!;
 const repo =
   "https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde";
 const code = (i: number) =>
   vertices[i].map((v) => (v > 0 ? "1" : "0")).join("");
 let cancel = () => {};
+let savedTheme: string | null = null;
+try {
+  savedTheme = localStorage.getItem(THEME_KEY);
+} catch {}
+let theme = resolveTheme(
+  new URLSearchParams(location.search).get("theme"),
+  savedTheme,
+);
+document.documentElement.dataset.theme = theme;
+
 function render() {
   cancel();
   const zh =
@@ -25,10 +36,10 @@ function render() {
   document.title = "SuperEngineer — SuperOne / An open engineering concept";
   const glyph =
     '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 11L20 2L36 11V29L20 38L4 29ZM13 16L20 12L27 16V24L20 28L13 24ZM4 11L13 16M20 2V12M36 11L27 16M36 29L27 24M20 38V28M4 29L13 24M13 16L20 20L27 16M20 20V28"/></svg>';
-  app.innerHTML = `<a class="skip" href="#concept">${t("Skip to concept", "跳到概念正文")}</a><header><a href="#concept" class="brand">${glyph}<span>SUPER<span class="brand-one">ONE</span><small>THE SUPERENGINEER INITIATIVE</small></span></a><nav aria-label="${t("Main navigation", "主导航")}"><a href="#concept">${t("The concept", "概念")}</a><a href="#hyperspace">${t("Capability space", "能力空间")}</a><a href="#notes">${t("Research notes", "研究注记")}</a></nav><div class="header-end"><button id="language">${zh ? "EN" : "中"} <span>↗</span></button><a class="source-link" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a></div></header>
- <main><div class="edition"><span><i class="live"></i>${t("AN OPEN CONCEPT IN SOFTWARE ENGINEERING", "软件工程开放概念提案")}</span><span>CONCEPT PAPER 001　/　V0.2</span></div>
+  app.innerHTML = `<a class="skip" href="#concept">${t("Skip to concept", "跳到概念正文")}</a><header><a href="#concept" class="brand">${glyph}<span>SUPER<span class="brand-one">ONE</span><small>THE SUPERENGINEER INITIATIVE</small></span></a><nav aria-label="${t("Main navigation", "主导航")}"><a href="#concept">${t("The concept", "概念")}</a><a href="#hyperspace">${t("Capability space", "能力空间")}</a><a href="#notes">${t("Research notes", "研究注记")}</a></nav><div class="header-end"><div class="appearance" role="group" aria-label="${t("Visual style", "视觉风格")}"><button data-theme-choice="academic">${t("Academic", "学术")}</button><button data-theme-choice="technology">${t("Technology", "科技")}</button></div><button id="language">${zh ? "EN" : "中"} <span>↗</span></button><a class="source-link" href="${repo}" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+ <main><div class="edition"><span><i class="live"></i>${t("AN OPEN CONCEPT IN SOFTWARE ENGINEERING", "软件工程开放概念提案")}</span><span>CONCEPT PAPER 001　/　V0.3</span></div>
  <section class="hero" id="concept"><div class="hero-text"><div class="eyebrow">HUMAN JUDGMENT × MACHINE INTELLIGENCE</div><h1>Super<span>Engineer<span class="period">.</span></span></h1><p class="hero-statement">${t("One mind.<br>Multiple dimensions.", "一个主体。<br>多维工程能力。")}</p><p class="hero-description">${t("A proposed model of the engineer who connects systems understanding, AI collaboration, lifecycle ownership and problem framing.", "连接系统理解、AI 协作、交付责任与问题定义，我们尝试用四个维度描述未来工程师。")}</p><a href="#hyperspace" class="enter">${t("Enter the capability space", "进入能力空间")} <span>↘</span></a><div class="hero-note"><span>SUPERONE</span><p>${t("The visual study of SuperEngineer.<br>A working concept, open to discussion.", "SuperEngineer 的可视化探索。<br>一个可供讨论、持续修订的工作概念。")}</p></div></div>
- <div class="instrument" id="hyperspace"><div class="figure-head"><span>FIG. 01　/　THE CAPABILITY TESSERACT</span><span class="telemetry"><i class="live"></i><span id="motion-state"></span></span></div><div class="viewport"><div class="coordinate top-left">S · A · O · P<br>ℝ⁴ → ℝ³ → ℝ²</div><div class="coordinate top-right">16 VERTICES<br>32 CONNECTIONS</div><svg id="space" viewBox="0 0 900 650" role="group" aria-label="${t("Interactive tesseract. Drag to rotate; select a numbered vertex to inspect its capability combination.", "交互式超立方体，拖动旋转，选择编号顶点查看能力组合。")}"><defs><radialGradient id="halo"><stop stop-color="#4ae6cf" stop-opacity=".11"/><stop offset="1" stop-color="#4ae6cf" stop-opacity="0"/></radialGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="450" cy="325" r="290" fill="url(#halo)"/><g class="guides" aria-hidden="true"><path d="M80 325H820M450 55V595"/><ellipse cx="450" cy="325" rx="330" ry="245"/><circle cx="450" cy="325" r="200"/></g><g id="edges"></g><g id="vertices"></g></svg><div class="figure-bottom"><span>${t("DRAG TO ROTATE · SELECT A VERTEX", "拖动旋转 · 点选顶点")}</span><span>t = <b id="rotation-value">0.20</b> rad</span></div></div><div class="instrument-controls"><button id="motion"></button><button id="reset">${t("Reset view", "重置视角")} ↺</button><label for="fourth">${t("4D rotation", "四维旋转")}</label><input id="fourth" type="range" min="0" max="628" value="20" aria-label="${t("Rotation in the systems and problem-framing plane", "系统理解与问题定义平面的旋转角度")}"/></div><div class="figure-caption"><b>Q₄</b><p>${t("Each vertex combines four capability scopes. Edges change one scope at a time. The projection is geometric; the capability interpretation is our proposal.", "每个顶点对应四种能力范围的组合，每条边只改变一种范围。投影遵循几何规则，能力含义由本提案定义。")}</p></div></div></section>
+ <div class="instrument" id="hyperspace"><div class="figure-head"><span>FIG. 01　/　THE CAPABILITY TESSERACT</span><span class="telemetry"><i class="live"></i><span id="motion-state"></span></span></div><div class="viewport"><div class="coordinate top-left">S · A · O · P<br>ℝ⁴ → ℝ³ → ℝ²</div><div class="coordinate top-right">16 VERTICES<br>32 CONNECTIONS</div><svg id="space" viewBox="0 0 900 650" role="group" aria-label="${t("Interactive tesseract. Drag to rotate; select a numbered vertex to inspect its capability combination.", "交互式超立方体，拖动旋转，选择编号顶点查看能力组合。")}"><defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7c5ff" stop-opacity=".48"/><stop offset=".5" stop-color="#8f74f3" stop-opacity=".09"/><stop offset="1" stop-color="#6a9fff" stop-opacity=".25"/></linearGradient><radialGradient id="halo"><stop stop-color="#4ae6cf" stop-opacity=".11"/><stop offset="1" stop-color="#4ae6cf" stop-opacity="0"/></radialGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="450" cy="325" r="290" fill="url(#halo)"/><g class="guides" aria-hidden="true"><path d="M80 325H820M450 55V595"/><ellipse cx="450" cy="325" rx="330" ry="245"/><circle cx="450" cy="325" r="200"/></g><g id="faces" aria-hidden="true"></g><g id="edges"></g><g id="vertices"></g></svg><div class="figure-bottom"><span>${t("DRAG TO ROTATE · SELECT A VERTEX", "拖动旋转 · 点选顶点")}</span><span>t = <b id="rotation-value">0.20</b> rad</span></div></div><div class="instrument-controls"><button id="motion"></button><button id="reset">${t("Reset view", "重置视角")} ↺</button><label for="fourth">${t("4D rotation", "四维旋转")}</label><input id="fourth" type="range" min="0" max="628" value="20" aria-label="${t("Rotation in the systems and problem-framing plane", "系统理解与问题定义平面的旋转角度")}"/></div><div class="figure-caption"><b>Q₄</b><p>${t("Each vertex combines four capability scopes. Edges change one scope at a time. The projection is geometric; the capability interpretation is our proposal.", "每个顶点对应四种能力范围的组合，每条边只改变一种范围。投影遵循几何规则，能力含义由本提案定义。")}</p></div></div></section>
  <section class="inspector" aria-label="${t("Selected capability combination", "已选能力组合")}"><div class="selection-header"><div><div class="eyebrow">${t("SELECTED POSITION", "当前能力位置")} <span id="position-code"></span></div><h2 id="position-title"></h2><p id="position-summary" aria-live="polite"></p></div><div class="coordinates"><span>v ∈ {−1, +1}⁴</span><strong id="tuple"></strong><small>${t("Illustrative scope, qualitative model", "示意性能力范围 · 定性模型")}</small></div></div><div class="axis-grid">${axes.map((a, j) => `<article class="axis"><div class="axis-name"><span class="axis-letter">${a.key}</span><h3>${zh ? a.zh : a.en}</h3><span>0${j + 1}</span></div><div class="scope-toggle" role="group" aria-label="${zh ? a.zh : a.en}"><button data-axis="${j}" data-value="0">${a.low[lang]}</button><button data-axis="${j}" data-value="1">${a.high[lang]}</button></div><p>${a.detail[lang]}</p><details><summary>${t("A question to examine", "一个可检验的问题")} ↗</summary><p>${a.proof[lang]}</p></details></article>`).join("")}</div><details class="positions"><summary>${t("Browse all 16 positions", "浏览全部 16 个位置")} <span>+</span></summary><div class="position-grid">${positions.map((p, i) => `<button data-position="${i}"><span>${code(i)}</span>${p[lang]} <b>↗</b></button>`).join("")}</div></details></section>
  <section class="abstract" id="definition"><div class="section-label">01 / ${t("WORKING DEFINITION", "工作定义")}</div><div><h2>${t("An expanded scope<br>of engineering agency.", "扩展工程师的<br>行动与责任范围。")}</h2><p class="definition">${t("A SuperEngineer uses technical depth and AI collaboration to frame consequential problems, shape coherent systems and take responsibility for their delivery and evolution.", "SuperEngineer 以技术深度和 AI 协作能力定义值得解决的问题，构建连贯的系统，并对系统的交付与演进承担责任。")}</p><p>${t("The proposal treats these capabilities as connected dimensions. Their expression depends on the task, the team and the environment. Movement through the space represents a change in scope.", "本提案将这些能力视为相互联系的维度。能力如何发挥，取决于任务、团队和环境。在空间中的移动，表示职责范围发生变化。")}</p><div class="equation"><span>𝒞 = S × A × O × P</span><small>${t("Cartesian product of four qualitative dimensions. No numerical performance score is implied.", "四个定性维度的笛卡尔积，不表示数值化的绩效得分。")}</small></div></div></section>
  <section class="principles"><div class="section-label">02 / ${t("THREE COMMITMENTS", "三项原则")}</div><div class="principle-list">${principles.map((p) => `<article><span>${p[0]}</span><div><h3>${p[1 + lang]}</h3><p>${p[3 + lang]}</p></div></article>`).join("")}</div></section>
@@ -38,6 +49,41 @@ function render() {
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const svg = $("#space") as unknown as SVGSVGElement;
   const ns = "http://www.w3.org/2000/svg";
+  const surfaces = faces.map(() => {
+    const p = document.createElementNS(ns, "polygon");
+    $("#faces").appendChild(p);
+    return p;
+  });
+  function applyTheme(next: Theme, persist = false) {
+    theme = next;
+    document.documentElement.dataset.theme = next;
+    for (const button of app.querySelectorAll<HTMLButtonElement>(
+      "[data-theme-choice]",
+    ))
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.themeChoice === theme),
+      );
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "academic" ? "#f6f5ef" : "#f9f9fb");
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {}
+      const u = new URL(location.href);
+      u.searchParams.set("theme", next);
+      history.replaceState(null, "", u);
+    }
+  }
+  for (const button of app.querySelectorAll<HTMLButtonElement>(
+    "[data-theme-choice]",
+  ))
+    button.onclick = () => {
+      applyTheme(button.dataset.themeChoice as Theme, true);
+      paint();
+    };
+  applyTheme(theme);
   const lines = edges.map(() => {
     const e = document.createElementNS(ns, "line");
     $("#edges").appendChild(e);
@@ -102,6 +148,21 @@ function render() {
   }
   function paint() {
     const points = vertices.map((v) => project(v, yaw, pitch, fourth));
+    if (theme === "technology") {
+      const order = faces
+        .map((face, i) => ({
+          i,
+          z: face.reduce((sum, j) => sum + points[j].z, 0),
+        }))
+        .sort((a, b) => a.z - b.z);
+      for (const { i } of order) {
+        surfaces[i].setAttribute(
+          "points",
+          faces[i].map((j) => `${points[j].x},${points[j].y}`).join(" "),
+        );
+        $("#faces").appendChild(surfaces[i]);
+      }
+    }
     lines.forEach((line, j) => {
       const [a, b] = edges[j];
       line.setAttribute("x1", String(points[a].x));

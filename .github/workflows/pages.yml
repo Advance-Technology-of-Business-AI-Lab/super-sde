@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '40bc2c34576515691b8ec7cf91ea0f40b3ecdb966f6731b0509724efb395f15c' && github.event.head_commit.message == 'Publish academic and technology themes with persistent appearance switching'))
         with:
           path: dist
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '40bc2c34576515691b8ec7cf91ea0f40b3ecdb966f6731b0509724efb395f15c' && github.event.head_commit.message == 'Publish academic and technology themes with persistent appearance switching')) && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

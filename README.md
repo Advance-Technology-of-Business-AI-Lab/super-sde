@@ -1,4 +1,4 @@
-# SuperEngineer / SuperOne · v0.2
+# SuperEngineer / SuperOne · v0.3
 
 One mind. Multiple dimensions.
 
@@ -7,6 +7,17 @@ SuperEngineer is a proposed engineering concept connecting systems understanding
 **[Explore the concept](https://advance-technology-of-business-ai-lab.github.io/super-sde/)** · **[中文](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh)** · [Concept and model notes](docs/CONCEPT.md)
 
 The model is a working proposal with no validated scoring scheme. Its four axes and sixteen scenario labels are open to discussion. Related sources supply background and do not validate or endorse the model.
+
+## Appearance
+
+Academic is the default, with warm paper, green linework and serif typography. Technology has a redesigned violet-blue hero and a translucent hypercube. Use the Academic / Technology switch in the header. Your browser remembers the choice. Switching preserves the selected vertex, camera angle and pause state.
+
+- [Academic](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=academic)
+- [Technology](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=technology)
+- [中文 · 学术](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=academic)
+- [中文 · 科技](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=technology)
+
+An explicit theme query overrides the saved preference. The switch updates the URL for sharing. No external fonts, imagery or analytics are loaded.
 
 ## Explore
 
@@ -31,6 +42,7 @@ Run node scripts/offline.mjs after a root build to create preview.html. This por
 ## Source
 
 - src/concept/model.ts implements vertices, edges, four-dimensional rotation and perspective projection.
+- src/concept/theme.ts resolves appearance preferences with URL precedence and an academic default.
 - src/concept/content.ts defines the four axes, sixteen position labels, commitments and references in English and Chinese.
 - src/app.ts connects the model to the page and its controls.
 - src/style.css contains the responsive visual design.

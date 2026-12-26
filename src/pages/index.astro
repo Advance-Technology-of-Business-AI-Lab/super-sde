@@ -2,4 +2,12 @@
 import '../style.css';
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SuperEngineer — SuperOne</title><meta name="description" content="An open concept of engineering agency. Explore systems understanding, AI collaboration, lifecycle ownership and problem framing through a four-dimensional hypercube."/><meta name="theme-color" content="#080e13"/><link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`}/></head><body><div id="app"></div><noscript><main><h1>SuperEngineer</h1><p>An engineer who connects systems understanding, AI collaboration, lifecycle ownership and problem framing.</p><p>SuperOne is a conceptual visualization, open to discussion. Enable JavaScript to explore the interactive tesseract.</p><a href="https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde">Read the concept on GitHub</a></main></noscript><script>import '../app';</script></body></html>
+<html lang="en" data-theme="academic"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SuperEngineer — SuperOne</title><meta name="description" content="An open concept of engineering agency. Explore systems understanding, AI collaboration, lifecycle ownership and problem framing through a four-dimensional hypercube."/><meta name="theme-color" content="#f6f5ef"/>
+<script is:inline>
+try {
+ const value=new URLSearchParams(location.search).get('theme');
+ const stored=localStorage.getItem('superone-appearance');
+ const choice=value==='academic'||value==='technology'?value:stored==='technology'?'technology':'academic';
+ document.documentElement.dataset.theme=choice;
+} catch { document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')==='technology'?'technology':'academic'; }
+</script><link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`}/></head><body><div id="app"></div><noscript><main><h1>SuperEngineer</h1><p>An engineer who connects systems understanding, AI collaboration, lifecycle ownership and problem framing.</p><p>SuperOne is a conceptual visualization, open to discussion. Enable JavaScript to explore the interactive tesseract.</p><a href="https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde">Read the concept on GitHub</a></main></noscript><script>import '../app';</script></body></html>
