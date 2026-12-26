@@ -1505,3 +1505,267 @@ footer > span:first-child {
     padding-top: 35px;
   }
 }
+/* Capability annotations use two ordered columns and plain leader lines. */
+.hero {
+  display: block;
+  padding-top: 45px;
+}
+.hero-text {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  column-gap: 0;
+  max-width: none;
+  padding-right: 0;
+}
+.hero-text > .eyebrow {
+  grid-column: 1/-1;
+}
+.hero-text > h1 {
+  grid-column: 1;
+  grid-row: 2/6;
+  margin: 27px 0 0;
+}
+.hero-text > .hero-statement {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 27px;
+}
+.hero-text > .hero-description {
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 470px;
+}
+.hero-text > .enter {
+  grid-column: 2;
+  grid-row: 4;
+  justify-self: start;
+}
+.hero-text > .hero-note {
+  grid-column: 2;
+  grid-row: 5;
+}
+.instrument {
+  margin-top: 48px;
+}
+.instrument .viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#space {
+  min-width: 1020px;
+  aspect-ratio: 1240/680;
+  overflow: visible;
+}
+.coordinate {
+  display: none;
+}
+.guides {
+  opacity: 0.16;
+}
+.figure-caption p {
+  max-width: 780px;
+}
+.figure-head,
+.figure-bottom {
+  font-size: 10px;
+}
+.instrument-controls {
+  font-size: 11px;
+}
+.instrument-controls button {
+  font-size: 11px;
+}
+#leaders {
+  fill: none;
+  stroke: #819684;
+  stroke-width: 0.7;
+  opacity: 0.55;
+  pointer-events: none;
+}
+#leaders path.selected {
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  opacity: 1;
+}
+.capability-label {
+  cursor: pointer;
+  outline: none;
+}
+.capability-label rect {
+  fill: var(--bg);
+  opacity: 0.92;
+  stroke: none;
+}
+.capability-label text {
+  pointer-events: none;
+}
+.label-code {
+  font: 10px var(--mono);
+  fill: var(--muted);
+}
+.label-name {
+  font: 17px var(--sans);
+  fill: var(--ink);
+}
+.capability-label:hover .label-name,
+.capability-label.selected .label-name {
+  fill: var(--accent);
+}
+.capability-label.selected .label-name {
+  font-weight: 600;
+}
+.capability-label:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+.capability-label.selected .label-code {
+  fill: var(--accent);
+}
+#capability-detail {
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+}
+#capability-detail > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  font: 13px var(--sans);
+  padding: 20px 0;
+  color: var(--accent);
+}
+#capability-detail[open] > summary span {
+  transform: rotate(45deg);
+}
+.capability-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 13px 0 20px;
+}
+.capability-copy h3 {
+  font: 12px var(--sans);
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.capability-copy article > p {
+  font: 23px/1.6 var(--serif);
+}
+.capability-copy ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.capability-copy li {
+  margin-bottom: 16px;
+  font: 13px/1.9 var(--sans);
+}
+.capability-copy strong {
+  display: block;
+  font-weight: 400;
+  color: var(--ink);
+}
+.capability-copy li span {
+  display: block;
+  color: var(--muted);
+}
+.capability-footnote {
+  font: 11px/1.8 var(--sans);
+  color: var(--muted);
+  padding-bottom: 23px;
+}
+[data-theme="technology"] .hero {
+  display: block;
+  padding-top: 55px;
+}
+[data-theme="technology"] .hero-text {
+  display: grid;
+  padding-right: 0;
+}
+[data-theme="technology"] .hero-text > h1 {
+  font-size: clamp(72px, 7vw, 110px);
+}
+[data-theme="technology"] .hero-text > .hero-description {
+  max-width: 470px;
+}
+[data-theme="technology"] .instrument {
+  margin-top: 50px;
+}
+[data-theme="technology"] .viewport {
+  margin: 5px 0 0;
+}
+[data-theme="technology"] .figure-head {
+  font-size: 9px;
+}
+[data-theme="technology"] .capability-label rect {
+  fill: #16132b;
+  opacity: 0.65;
+}
+[data-theme="technology"] .label-name {
+  fill: #eee9ff;
+}
+[data-theme="technology"] .label-code {
+  fill: #bdb0da;
+}
+[data-theme="technology"] .capability-label.selected .label-name {
+  fill: #fff;
+}
+[data-theme="technology"] .capability-label.selected .label-code {
+  fill: #d7b6ff;
+}
+[data-theme="technology"] #leaders {
+  stroke: #b5a1df;
+  opacity: 0.6;
+}
+[data-theme="technology"] .capability-copy article > p {
+  font: 21px/1.7 var(--sans);
+}
+@media (max-width: 700px) {
+  .hero-text {
+    display: block;
+  }
+  .hero-text > h1 {
+    margin: 27px 0;
+  }
+  .hero-text > .hero-statement {
+    margin-top: 0;
+  }
+  .hero-text > .hero-description {
+    margin-top: 20px;
+  }
+  .instrument {
+    margin-top: 35px;
+  }
+  .figure-head {
+    font-size: 7px;
+  }
+  .figure-bottom {
+    font-size: 7px;
+  }
+  .capability-copy {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .capability-copy article > p {
+    font-size: 21px;
+  }
+  .capability-copy li {
+    font-size: 12px;
+  }
+  #capability-detail > summary {
+    font-size: 12px;
+  }
+  [data-theme="technology"] .hero-text {
+    display: block;
+  }
+  [data-theme="technology"] .hero-text > h1 {
+    font-size: clamp(73px, 16vw, 105px);
+  }
+  [data-theme="technology"] .figure-head {
+    font-size: 7px;
+  }
+  [data-theme="technology"] .capability-copy article > p {
+    font-size: 19px;
+  }
+}

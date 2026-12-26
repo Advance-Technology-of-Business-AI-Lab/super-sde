@@ -66,3 +66,38 @@ test("appearance uses explicit URL choice before saved preference, with an acade
   assert.equal(resolveTheme(null, "technology"), "technology");
   assert.equal(resolveTheme("invalid", "invalid"), "academic");
 });
+
+test("each capability position has its own bilingual definition and name", async () => {
+  const { capabilityNames, positionDefinitions, scopeCapabilities } =
+    await import("../src/concept/positions.ts");
+  assert.equal(capabilityNames.length, 16);
+  assert.equal(positionDefinitions.length, 16);
+  for (let lang = 0; lang < 2; lang++) {
+    assert.equal(new Set(positionDefinitions.map((d) => d[lang])).size, 16);
+    assert.ok(capabilityNames.every((n) => n[lang].length > 0));
+  }
+  assert.equal(scopeCapabilities.length, 4);
+  assert.ok(
+    scopeCapabilities.every(
+      (a) =>
+        a.length === 2 && a.every((p) => p.length === 2 && p.every(Boolean)),
+    ),
+  );
+});
+
+test("label columns contain eight non-overlapping labels each at multiple rotations", async () => {
+  const { layoutLabels } = await import("../src/concept/labels.ts");
+  for (let angle = 0; angle < 6.28; angle += 0.2) {
+    const labels = layoutLabels(
+      vertices.map((v) => project(v, 0.58, -0.38, angle)),
+    );
+    for (const left of [true, false]) {
+      const ys = labels
+        .filter((p) => p.left === left)
+        .map((p) => p.y)
+        .sort((a, b) => a - b);
+      assert.equal(ys.length, 8);
+      assert.ok(ys.every((y, j) => j === 0 || y - ys[j - 1] >= 46));
+    }
+  }
+});

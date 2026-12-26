@@ -1,4 +1,4 @@
-# SuperEngineer / SuperOne · v0.3
+# SuperEngineer / SuperOne · v0.4
 
 One mind. Multiple dimensions.
 
@@ -21,7 +21,7 @@ An explicit theme query overrides the saved preference. The switch updates the U
 
 ## Explore
 
-Rotate a four-dimensional hypercube. Select one of sixteen vertices or change a capability scope. Inspect its four coordinates and read the working definition, commitments and references. Keyboard users can tab to a vertex and press Enter or Space. The position index provides an alternative to the moving figure. Pause, reset and reduced-motion support are included.
+Read all sixteen capability labels on a four-dimensional hypercube. Select a label or vertex to open its own definition and four concrete capability statements. The diagram starts stationary for reading and can be rotated using the controls. On mobile, scroll the wide diagram horizontally or use the position index below it. Select one of sixteen vertices or change a capability scope. Inspect its four coordinates and read the working definition, commitments and references. Keyboard users can tab to a vertex and press Enter or Space. The position index provides an alternative to the moving figure. Pause, reset and reduced-motion support are included.
 
 ## Develop
 
@@ -42,6 +42,8 @@ Run node scripts/offline.mjs after a root build to create preview.html. This por
 ## Source
 
 - src/concept/model.ts implements vertices, edges, four-dimensional rotation and perspective projection.
+- src/concept/positions.ts defines the sixteen capability names, definitions and scope-specific statements in both languages.
+- src/concept/labels.ts lays out the two annotation columns.
 - src/concept/theme.ts resolves appearance preferences with URL precedence and an academic default.
 - src/concept/content.ts defines the four axes, sixteen position labels, commitments and references in English and Chinese.
 - src/app.ts connects the model to the page and its controls.
