@@ -1,7 +1,7 @@
 export const MODEL_ID = "bcim";
 export const definition = [
-  "A SuperEngineer has practical engineering ownership in at least three of four domains: backend services, cloud and continuous delivery, AI infrastructure, and model-as-a-service platforms. They connect these domains to build, operate and maintain working AI systems.",
-  "SuperEngineer 在后端服务端、云服务与持续交付、AI 基础设施、模型服务平台四个核心技术域中，至少掌握三个，能够贯通相关领域，交付、运行和维护实际可用的 AI 系统。",
+  "A SuperEngineer combines system-level judgment with AI-assisted execution to turn uncertain needs into reliable, verifiable and maintainable systems. They connect software, compute and model capabilities, and remain accountable for the decisions and outcomes across those boundaries.",
+  "SuperEngineer 以系统性判断组织软件、计算与 AI 能力，把尚不完整的需求转化为可运行、可验证、可持续演进的系统，并对关键工程决策及其结果负责。",
 ];
 export const domains = [
   {

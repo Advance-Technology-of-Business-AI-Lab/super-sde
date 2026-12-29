@@ -1,12 +1,12 @@
-# SuperEngineer · BCIM proposal 0.6
+# SuperEngineer · concept and BCIM profile 0.7
 
 ## Current definition
 
-A SuperEngineer has practical engineering ownership in at least three of four domains. They connect the domains they own to deliver, run and maintain working AI systems.
+A SuperEngineer combines system-level judgment with AI-assisted execution to turn uncertain needs into reliable, verifiable and maintainable systems. They connect software, compute and model capabilities and remain accountable for the decisions and outcomes across those boundaries.
 
-SuperEngineer 在后端服务端、云服务与持续交付、AI 基础设施、模型服务平台四个核心技术域中，至少掌握三个，能够贯通相关领域，交付、运行和维护实际可用的 AI 系统。
+SuperEngineer 以系统性判断组织软件、计算与 AI 能力，把尚不完整的需求转化为可运行、可验证、可持续演进的系统，并对关键工程决策及其结果负责。
 
-This threshold is proposed by this project. It is open to discussion and is not an established industry standard, assessment result or certification. Four-domain coverage is wider coverage and does not by itself establish greater depth or engineering quality.
+The conceptual definition is expressed through cross-layer reasoning, controlled delegation and engineering feedback. The BCIM technical profile below retains a minimum of three domains of practical engineering ownership. This coverage threshold is proposed by this project. It is open to discussion and is not an established industry standard, assessment result or certification. Four-domain coverage is wider coverage and does not by itself establish greater depth or engineering quality.
 
 ## Four core domains
 

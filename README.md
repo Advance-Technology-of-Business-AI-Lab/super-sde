@@ -1,8 +1,8 @@
-# SuperEngineer / SuperOne · v0.6
+# SuperEngineer / SuperOne · v0.7
 
-Four domains. At least three.
+Understand systems. Direct intelligence.
 
-**SuperEngineer** is this project's proposed profile of an engineer with practical engineering ownership in at least three of backend services, cloud and CI/CD, AI infrastructure and MaaS. **SuperOne** is its visual exploration.
+**SuperEngineer** combines system-level judgment with AI-assisted execution to turn uncertain needs into reliable, verifiable and maintainable systems. They connect software, compute and model capabilities and remain accountable for the decisions and outcomes across those boundaries. **SuperOne** is its visual exploration.
 
 **[中文 · 学术版](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=academic)** · **[English](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=academic)** · [Concept specification](docs/CONCEPT.md)
 

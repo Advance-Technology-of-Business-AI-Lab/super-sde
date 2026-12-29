@@ -2659,3 +2659,17 @@ footer > span:first-child {
     font-size: 18px;
   }
 }
+.definition-example {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 22px;
+}
+.definition-example h3 {
+  font: 11px var(--mono);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.definition-example p {
+  font: 13px/1.9 var(--sans);
+  color: var(--muted);
+}

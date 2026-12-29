@@ -20,24 +20,24 @@ export const positions = [
 export const principles = [
   [
     "01",
-    "Connect the domains.",
-    "贯通技术域。",
-    "Explain the boundaries between business services, cloud delivery, inference runtimes and model platform governance. Keep their interfaces explicit.",
-    "解释业务服务、云交付、推理运行时和模型平台治理之间的边界，明确各层接口。",
+    "Reason across system layers.",
+    "沿系统状态跨层推理。",
+    "Connect business state, service protocols, model execution and resource constraints in one causal explanation. Understand how a local change can affect the wider system.",
+    "将业务状态、服务协议、模型执行和资源约束放在同一条因果链中，理解局部变化如何影响整个系统。",
   ],
   [
     "02",
-    "Show engineering evidence.",
-    "用工程证据说明能力。",
-    "Demonstrate design, implementation, operation and verification in each claimed domain. Tools, AI assistance and team collaboration can support that work.",
-    "对声明掌握的领域，展示设计、实现、运行和验证能力。可以使用工具、AI 辅助并与团队协作。",
+    "Delegate intelligence with control.",
+    "让智能执行有边界。",
+    "Give AI bounded work with clear context, tool permissions and acceptance checks. Keep consequential decisions reviewable and failed actions recoverable.",
+    "为 AI 分配有边界的工作，明确上下文、工具权限和验收方式，使关键决策可审查、失败操作可恢复。",
   ],
   [
     "03",
-    "Own the integration outcome.",
-    "对集成结果负责。",
-    "Trace a real request across the domains you own, explain failure behavior and show how the system recovers.",
-    "跟踪真实请求经过自己负责的技术域，解释失败行为，并说明系统如何恢复。",
+    "Close the engineering loop.",
+    "把责任延伸到运行结果。",
+    "Follow a design into deployment, observation and recovery. Use evidence from the running system to revise the decisions that produced it.",
+    "将设计持续跟踪到部署、观测和恢复，再用实际运行证据修订产生这些结果的工程决策。",
   ],
 ];
 export const references = [
