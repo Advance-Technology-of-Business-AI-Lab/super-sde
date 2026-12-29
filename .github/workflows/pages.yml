@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '28fa95b16b4e1ad53a434bba2e75c1c3a1c063b74ba428178b3ad660767bf75b' && github.event.head_commit.message == 'Publish system judgment and controlled AI execution as the core definition'))
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         with:
           path: dist
   publish:
     needs: build
-    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '28fa95b16b4e1ad53a434bba2e75c1c3a1c063b74ba428178b3ad660767bf75b' && github.event.head_commit.message == 'Publish system judgment and controlled AI execution as the core definition')) && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
