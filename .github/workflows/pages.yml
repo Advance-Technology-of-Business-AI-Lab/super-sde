@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '06c66333e75bdc2e6f2e71e8c68c115dd96b8dcae3eeb58a525bcdc23f5e393b' && github.event.head_commit.message == 'Publish editorial identity, favicon family and capability reading tools'))
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         with:
           path: dist
   publish:
     needs: build
-    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '06c66333e75bdc2e6f2e71e8c68c115dd96b8dcae3eeb58a525bcdc23f5e393b' && github.event.head_commit.message == 'Publish editorial identity, favicon family and capability reading tools')) && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
