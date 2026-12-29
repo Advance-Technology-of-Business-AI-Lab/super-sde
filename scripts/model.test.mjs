@@ -101,3 +101,14 @@ test("label columns contain eight non-overlapping labels each at multiple rotati
     }
   }
 });
+
+test("shared position codes round-trip every vertex and reject invalid inputs", async () => {
+  const { positionFromCode } = await import("../src/concept/icons.ts");
+  for (let i = 0; i < 16; i++)
+    assert.equal(
+      positionFromCode(vertices[i].map((v) => (v > 0 ? "1" : "0")).join("")),
+      i,
+    );
+  for (const invalid of [null, "", "111", "2222", "11111", "<svg>"])
+    assert.equal(positionFromCode(invalid), 15);
+});

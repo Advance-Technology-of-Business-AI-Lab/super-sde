@@ -57,3 +57,11 @@ Design references reviewed on 2026-12-26 are Google DeepMind (https://deepmind.g
 All sixteen vertices have bilingual capability names in two ordered columns connected to the projected vertex by a plain leader line. The graph starts stationary for reading. Rotation remains available through dragging, the range control or the resume control. Selecting a vertex or its label pauses motion and opens a definition with four concrete scope-specific capability statements. The position index is an alternative selection method. The definitions describe this proposal and make no claim to an established career ladder.
 
 The diagram spans the page to keep its annotations readable. On narrow screens only the diagram scrolls horizontally, with a visible instruction. The explanatory content below remains responsive. Labels can be activated with Enter or Space. Switching appearance preserves the current selection and open definition.
+
+## Editorial identity 0.5
+
+The icon family uses original vector linework. Academic and technology SVG favicons follow the same geometry with distinct colors. PNG fallbacks, a multi-resolution ICO, an Apple touch icon, a monochrome pinned-tab icon and a web manifest cover browser and bookmark contexts. The 1200 × 630 social preview is original artwork rendered from the same hypercube projection.
+
+The interface adds a four-axis ribbon, a sticky chapter index, a reading-progress rule, selected-position sharing and more consistent editorial spacing. These are navigation and reading aids. No third-party fonts, icon CDNs or analytics are loaded. Source assets can be regenerated with node scripts/brand-assets.mjs after npm ci; this uses Sharp from Astro's installed image pipeline.
+
+Copying a position produces a URL with its four-bit v coordinate, language and appearance. Opening that link restores the selected coordinate and opens its definition. Clipboard errors expose a selectable text field rather than reporting a successful copy.

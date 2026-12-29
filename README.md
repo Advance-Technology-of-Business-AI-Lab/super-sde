@@ -1,4 +1,4 @@
-# SuperEngineer / SuperOne · v0.4
+# SuperEngineer / SuperOne · v0.5
 
 One mind. Multiple dimensions.
 
@@ -7,6 +7,12 @@ SuperEngineer is a proposed engineering concept connecting systems understanding
 **[Explore the concept](https://advance-technology-of-business-ai-lab.github.io/super-sde/)** · **[中文](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh)** · [Concept and model notes](docs/CONCEPT.md)
 
 The model is a working proposal with no validated scoring scheme. Its four axes and sixteen scenario labels are open to discussion. Related sources supply background and do not validate or endorse the model.
+
+## Identity and navigation
+
+The page includes theme-aware SVG favicons, PNG and ICO fallbacks, an Apple touch icon, a pinned-tab mark, a web manifest and a 1200 × 630 social preview. All artwork is original and hosted with the project. Regenerate it with node scripts/brand-assets.mjs after npm ci.
+
+Use the chapter strip to move between the diagram, definition, commitments and research notes. The thin progress line follows reading position. The four-axis ribbon links to each axis. Copy position link shares the current four-bit coordinate together with language and appearance. Opening a valid v=1000 link, for example, selects systems design and opens its definition. If clipboard access is unavailable, select and copy the displayed link.
 
 ## Appearance
 
