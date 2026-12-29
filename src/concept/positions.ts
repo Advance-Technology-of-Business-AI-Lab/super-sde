@@ -1,126 +1,343 @@
+import { domains, domainCount, isSuperEngineer } from "./domains.ts";
 export const capabilityNames = [
-  ["Implementation", "工程实现"],
-  ["Systems design", "系统设计"],
-  ["AI collaboration", "AI 协作"],
-  ["AI systems design", "AI 系统设计"],
-  ["Delivery ownership", "交付管理"],
-  ["Reliability architecture", "可靠性架构"],
-  ["AI delivery", "AI 工程交付"],
-  ["Platform orchestration", "平台编排"],
-  ["Problem framing", "问题定义"],
-  ["Systems strategy", "系统规划"],
-  ["AI solution design", "AI 方案设计"],
-  ["Adaptive system design", "适应性系统设计"],
-  ["Product engineering", "产品工程"],
-  ["Systems leadership", "系统技术统筹"],
-  ["AI product engineering", "AI 产品工程"],
-  ["SuperEngineer", "SuperEngineer"],
+  ["No domains claimed", "未声明核心域"],
+  ["Backend", "后端服务端"],
+  ["Cloud & CI/CD", "云服务与 CI/CD"],
+  ["Backend + Cloud", "后端 + 云交付"],
+  ["AI Infra", "AI Infra"],
+  ["Backend + AI Infra", "后端 + AI Infra"],
+  ["Cloud + AI Infra", "云交付 + AI Infra"],
+  ["AI systems engineer", "AI 系统工程师"],
+  ["MaaS", "MaaS"],
+  ["Backend + MaaS", "后端 + MaaS"],
+  ["Cloud + MaaS", "云交付 + MaaS"],
+  ["Model platform engineer", "模型平台工程师"],
+  ["AI Infra + MaaS", "AI Infra + MaaS"],
+  ["Model service engineer", "模型服务工程师"],
+  ["AI platform infra", "AI 平台基础设施工程师"],
+  ["SuperEngineer · BCIM", "SuperEngineer · 四域"],
 ];
 export const positionDefinitions = [
   [
-    "Turn an agreed component-level requirement into working, reviewed code, using AI directly when useful. Responsibility centers on implementation within an established scope.",
-    "在明确的组件需求内完成可运行、可评审的代码，按需直接使用 AI 辅助，重点承担给定范围内的实现责任。",
+    "No engineering ownership in the four domains is claimed at this position. This does not describe a person’s ability outside this proposed model.",
+    "这个位置尚未声明对四个核心域中的任何一域承担工程责任，不用于判断一个人在本模型之外的专业水平。",
   ],
   [
-    "Design the interfaces, state transitions and dependency boundaries of several components. Translate an established requirement into a coherent system design.",
-    "在既定需求下设计多个组件的接口、状态变化和依赖边界，将需求转化为连贯的系统方案。",
+    "Own backend service behavior and durable business state. Design interfaces, transactions, concurrency control and recovery within a defined service boundary.",
+    "负责后端服务行为和持久化业务状态，在服务边界内设计接口、事务、并发控制和恢复机制。",
   ],
   [
-    "Organize bounded AI tasks around a component implementation. Specify context, tool access and review steps so generated changes can be checked before acceptance.",
-    "围绕组件实现组织边界明确的 AI 任务，定义上下文、工具权限和评审步骤，确保生成的改动能够被检查和验收。",
+    "Own repeatable cloud environments and service delivery. Build a pipeline that connects tests, deployment, observation and rollback.",
+    "负责可重复的云环境与服务交付，通过流水线连接测试、部署、运行观测和回滚。",
   ],
   [
-    "Combine cross-system reasoning with orchestrated AI work. Divide implementation across components while maintaining consistent interfaces and explicit integration checks.",
-    "结合跨系统推理和 AI 任务编排，在多个组件之间拆分实现任务，同时保持接口一致并明确集成验收条件。",
+    "Connect backend implementation to cloud delivery. Maintain the path from data Schema and API changes to an observable, recoverable service release.",
+    "贯通后端实现和云交付，将数据 Schema 与接口变化连接到可观测、可恢复的服务发布。",
   ],
   [
-    "Carry a component from implementation through release, observation and recovery. Use direct AI assistance while retaining responsibility for operational results.",
-    "负责组件从实现、发布到观测和恢复的生命周期，直接使用 AI 辅助，并对组件的实际运行结果负责。",
+    "Own model execution and compute behavior. Deploy and measure inference workloads, then explain memory, latency, throughput and capacity trade-offs.",
+    "负责模型执行和计算资源行为，部署并测量推理负载，解释显存、延迟、吞吐与容量之间的取舍。",
   ],
   [
-    "Own the operational behavior of a connected system. Make dependencies, failure propagation, recovery procedures and release trade-offs explicit across services.",
-    "对相互连接的系统的运行表现负责，明确服务依赖、故障传播、恢复流程以及发布过程中的取舍。",
+    "Connect business APIs and data handling to model execution. Implement the boundary between a backend service and a measured inference runtime.",
+    "将业务 API 和数据处理连接到模型执行，实现后端服务与可测量推理运行时之间的边界。",
   ],
   [
-    "Operate AI-assisted delivery workflows for a bounded service. Preserve review checkpoints, execution receipts and recovery procedures across build, release and operation.",
-    "为边界明确的服务编排 AI 交付流程，在构建、发布和运行中保留评审点、执行回执及恢复流程。",
+    "Connect cloud delivery to AI compute and inference operation. Make model deployments reproducible and support observed rollout and recovery.",
+    "贯通云交付、AI 计算和推理运行，使模型部署可重复，并支持可观测的上线与恢复。",
   ],
   [
-    "Coordinate AI work and lifecycle responsibilities across a platform. Keep shared interfaces, execution state, delivery controls and recovery procedures consistent.",
-    "在平台范围内协调 AI 任务和生命周期责任，保持共享接口、执行状态、交付控制和恢复流程的一致性。",
+    "Own backend services, cloud delivery and AI infrastructure. Deliver and operate business APIs backed by a measured model runtime.",
+    "掌握后端服务、云交付和 AI Infra，交付并运行由可测量模型运行时支撑的业务接口。",
   ],
   [
-    "Translate a user need into a bounded component problem, with clear constraints and acceptance criteria. Test whether the chosen problem deserves implementation.",
-    "将用户需求转化为边界明确的组件问题，定义约束和验收条件，并检验这个问题是否值得投入实现。",
+    "Own model access and gateway governance. Configure routing, tenant policies, quota enforcement and attributable usage across model endpoints.",
+    "负责模型接入与网关治理，围绕模型端点配置路由、租户策略、配额执行和可归属用量。",
   ],
   [
-    "Frame a problem at system scope and compare alternative architectures. Connect user outcomes to dependency choices, data boundaries and technical trade-offs.",
-    "在系统范围内定义问题并比较备选架构，将用户结果与依赖选择、数据边界和技术取舍联系起来。",
+    "Connect business service state and APIs to a unified model gateway. Keep tenant identity, request records and usage attribution consistent.",
+    "将业务服务状态和 API 与统一模型网关连接起来，保持租户身份、请求记录与用量归属一致。",
   ],
   [
-    "Define a bounded user problem and design an AI workflow to address it. Establish where AI acts, what a person reviews and how the result is accepted.",
-    "定义边界明确的用户问题，并设计解决问题的 AI 工作流，明确 AI 的执行范围、人的评审点和结果验收方式。",
+    "Deploy and operate a model platform using existing model endpoints. Connect environments and delivery pipelines to tenant governance and usage controls.",
+    "使用已有模型端点部署并运行模型平台，将环境和交付流水线与租户治理、用量控制连接起来。",
   ],
   [
-    "Frame cross-system problems and organize AI-assisted implementation across their boundaries. Revisit the design when assumptions or requirements change.",
-    "定义跨系统问题，并跨越系统边界组织 AI 辅助实现，在假设或需求变化时重新审视设计。",
+    "Own backend services, cloud delivery and MaaS. Build and operate a model platform with business interfaces, tenant controls and attributable usage.",
+    "掌握后端服务、云交付和 MaaS，建设并运行具有业务接口、租户控制和用量归属的模型平台。",
   ],
   [
-    "Connect a bounded product need to implementation, release and observed user outcomes. Use operational evidence to revise the original problem definition.",
-    "将边界明确的产品需求贯穿实现、发布和用户结果观测，并用实际运行证据修订最初的问题定义。",
+    "Connect model execution to platform access and governance. Explain both inference resource behavior and the gateway policy seen by callers.",
+    "贯通模型执行与平台接入治理，同时解释推理资源行为和调用方感知的网关策略。",
   ],
   [
-    "Connect system-level problem framing to sustained operation. Make architectural decisions that account for user outcomes, dependencies, reliability and future change.",
-    "将系统级问题定义与长期运行联系起来，在架构决策中同时考虑用户结果、系统依赖、可靠性和后续变化。",
+    "Own backend services, AI infrastructure and MaaS. Connect application state, measured inference execution and model gateway governance.",
+    "掌握后端服务、AI Infra 和 MaaS，贯通应用状态、可测量推理执行与模型网关治理。",
   ],
   [
-    "Own a bounded AI product outcome from problem framing to operation. Combine workflow orchestration with evaluation, user feedback and recoverable releases.",
-    "对边界明确的 AI 产品结果承担从问题定义到运行的责任，将工作流编排与评估、用户反馈和可恢复发布结合起来。",
+    "Own cloud delivery, AI infrastructure and MaaS. Operate a model supply platform spanning compute, inference rollout and tenant-facing governance.",
+    "掌握云交付、AI Infra 和 MaaS，运行覆盖计算资源、推理发布和面向租户治理的模型供给平台。",
   ],
   [
-    "Integrate cross-system understanding, orchestrated AI collaboration, lifecycle ownership and problem framing. Use this combination to guide consequential engineering decisions and remain accountable for their outcomes.",
-    "综合跨系统理解、AI 编排协作、全生命周期责任和问题定义能力，用这一组合支持重要工程决策，并持续对结果负责。",
+    "Own all four domains and their integration. Connect business state, cloud delivery, model execution and platform governance, with evidence for both domain behavior and end-to-end outcomes.",
+    "覆盖四个核心域及其集成，连接业务状态、云交付、模型执行和平台治理，并用证据说明各域行为及端到端结果。",
   ],
 ];
-export const scopeCapabilities = [
+const lowerProblems = [
   [
-    [
-      "Explain the component contract, its state and its local failure modes.",
-      "解释组件契约、内部状态和局部故障模式。",
-    ],
-    [
-      "Trace dependencies across services and evaluate architectural trade-offs.",
-      "跟踪跨服务依赖，评估架构方案的取舍。",
-    ],
+    "Choose a first domain and a small deliverable to establish evidence.",
+    "选择第一个技术域和一个小型交付物，建立可验证的证据。",
   ],
   [
-    [
-      "Use AI directly and review its output against the task requirements.",
-      "直接使用 AI，并依据任务要求评审输出。",
-    ],
-    [
-      "Decompose AI work, constrain tool actions and verify intermediate results.",
-      "拆解 AI 任务、约束工具执行，并验证中间结果。",
-    ],
+    "Preserve correct service state under duplicate requests and failures.",
+    "在重复请求和故障下保持服务状态正确。",
   ],
   [
-    [
-      "Deliver reviewed implementation with explicit acceptance checks.",
-      "交付经过评审的实现，并明确验收检查。",
-    ],
-    [
-      "Plan release, observation, rollback and ongoing maintenance.",
-      "规划发布、运行观测、回滚和持续维护。",
-    ],
+    "Make a service release repeatable and recoverable across environments.",
+    "让服务在不同环境中的发布可重复、可恢复。",
   ],
   [
-    [
-      "Work within the given requirements and clarify ambiguities.",
-      "在给定需求内工作，并澄清其中的歧义。",
-    ],
-    [
-      "Define the user outcome, constraints and criteria for revising the solution.",
-      "定义用户结果、约束和重新审视方案的条件。",
-    ],
+    "Release an API and database migration without losing recovery options.",
+    "发布接口和数据库迁移，并保留明确的恢复路径。",
   ],
+  [
+    "Explain why an inference service is slow or runs out of memory.",
+    "解释推理服务延迟或显存不足的原因。",
+  ],
+  [
+    "Connect a transactional application to an inference endpoint with explicit timeout behavior.",
+    "为事务型应用接入推理端点，明确超时行为。",
+  ],
+  [
+    "Deploy and recover a model runtime with reproducible resource settings.",
+    "使用可重复的资源配置部署和恢复模型运行时。",
+  ],
+  ["", ""],
+  [
+    "Govern access and usage across more than one model endpoint.",
+    "治理多个模型端点的调用权限与用量。",
+  ],
+  [
+    "Associate application requests with tenant identity and model usage.",
+    "将应用请求与租户身份和模型用量对应起来。",
+  ],
+  [
+    "Operate a model gateway across environments and upstream failures.",
+    "跨环境运行模型网关，并处理上游故障。",
+  ],
+  ["", ""],
+  [
+    "Link runtime metrics to caller-facing model routing and limits.",
+    "把运行时指标与调用方的模型路由、限额联系起来。",
+  ],
+  ["", ""],
+  ["", ""],
+  ["", ""],
 ];
+type Pair = string[];
+type Detail = { problem: Pair; deliverables: Pair[]; evidence: Pair[] };
+const integrated: Record<number, Detail> = {
+  7: {
+    problem: [
+      "Serve a real business workflow on self-managed inference and release it through a recoverable pipeline.",
+      "让实际业务流程使用自建推理服务，并通过可恢复的流水线发布。",
+    ],
+    deliverables: [
+      ["A business API and data Schema.", "业务 API 与数据 Schema。"],
+      [
+        "An inference deployment and workload benchmark.",
+        "推理部署与负载压测。",
+      ],
+      [
+        "A delivery pipeline, dashboards and rollback procedure.",
+        "交付流水线、监控与回滚流程。",
+      ],
+    ],
+    evidence: [
+      [
+        "Trace one API request from durable state to inference output.",
+        "跟踪一次 API 请求从持久化状态到推理输出的全过程。",
+      ],
+      [
+        "Compare inference latency, throughput and memory under a fixed workload.",
+        "在固定负载下比较推理延迟、吞吐和显存。",
+      ],
+      [
+        "Exercise a failed release and demonstrate recovery.",
+        "演练失败发布并证明能够恢复。",
+      ],
+    ],
+  },
+  11: {
+    problem: [
+      "Offer several model providers through one business-facing platform with tenant isolation and measured usage.",
+      "通过统一业务平台提供多个模型供应方，并完成租户隔离和用量记录。",
+    ],
+    deliverables: [
+      [
+        "A model gateway and tenant management service.",
+        "模型网关与租户管理服务。",
+      ],
+      [
+        "Routing, quota policies and usage records.",
+        "路由、配额策略和用量记录。",
+      ],
+      [
+        "An environment pipeline and recovery procedure.",
+        "环境交付流水线与恢复流程。",
+      ],
+    ],
+    evidence: [
+      [
+        "Trace tenant identity and policy decisions for one request.",
+        "跟踪一个请求的租户身份与策略决策。",
+      ],
+      [
+        "Reconcile request-level usage with tenant totals, including failed requests.",
+        "核对逐请求用量与租户汇总，并覆盖失败请求。",
+      ],
+      [
+        "Fail an upstream endpoint and verify route behavior after a release.",
+        "让上游端点故障，验证发布后的路由行为。",
+      ],
+    ],
+  },
+  13: {
+    problem: [
+      "Connect a business application to governed model access and a locally operated inference runtime.",
+      "将业务应用连接到受治理的模型入口和自行运行的推理运行时。",
+    ],
+    deliverables: [
+      [
+        "Application APIs and request-state records.",
+        "应用 API 和请求状态记录。",
+      ],
+      [
+        "A measured inference runtime and its model gateway adapter.",
+        "经测量的推理运行时及模型网关适配。",
+      ],
+      [
+        "Tenant policies and a cross-layer request trace.",
+        "租户策略和跨层请求追踪。",
+      ],
+    ],
+    evidence: [
+      [
+        "Follow the same request ID through the application, gateway and inference service.",
+        "用同一请求 ID 贯通应用、网关和推理服务。",
+      ],
+      [
+        "Connect a gateway timeout to runtime queueing or execution evidence.",
+        "将网关超时与运行时排队或执行证据对应起来。",
+      ],
+      [
+        "Verify quotas and token usage while varying inference settings.",
+        "调整推理配置时核验配额和 Token 用量。",
+      ],
+    ],
+  },
+  14: {
+    problem: [
+      "Supply governed model capacity across compute resources, deployment environments and tenant-facing routes.",
+      "跨计算资源、部署环境和面向租户的路由，提供受治理的模型容量。",
+    ],
+    deliverables: [
+      [
+        "A model deployment pipeline and resource configuration.",
+        "模型部署流水线与资源配置。",
+      ],
+      [
+        "Runtime monitoring, capacity measurements and recovery procedures.",
+        "运行时监控、容量测量和恢复流程。",
+      ],
+      [
+        "Gateway routing, quota policies and usage telemetry.",
+        "网关路由、配额策略与用量观测。",
+      ],
+    ],
+    evidence: [
+      [
+        "Roll a model runtime forward and back while observing gateway behavior.",
+        "升级并回滚模型运行时，同时观测网关行为。",
+      ],
+      [
+        "Relate tenant demand to compute saturation and capacity limits.",
+        "将租户需求与计算资源饱和及容量限制联系起来。",
+      ],
+      [
+        "Exercise a runtime outage and check routing and usage records.",
+        "演练运行时故障，并检查路由和用量记录。",
+      ],
+    ],
+  },
+  15: {
+    problem: [
+      "Deliver an AI service whose business state, release process, model runtime and platform controls work coherently together.",
+      "交付业务状态、发布过程、模型运行时和平台控制相互协调的 AI 服务。",
+    ],
+    deliverables: [
+      [
+        "A business service with an explicit data and API Schema.",
+        "具有明确数据与 API Schema 的业务服务。",
+      ],
+      [
+        "Reproducible cloud and model deployment pipelines.",
+        "可重复的云服务与模型部署流水线。",
+      ],
+      [
+        "Measured inference capacity and a governed model gateway.",
+        "实测推理容量和受治理的模型网关。",
+      ],
+      ["A cross-domain incident and recovery record.", "跨域故障与恢复记录。"],
+    ],
+    evidence: [
+      [
+        "Follow a real request across all four domains and reconcile its state and usage.",
+        "跟踪真实请求经过四个技术域，并核对状态与用量。",
+      ],
+      [
+        "Change a model or release and explain its downstream latency, cost and reliability effects.",
+        "变更模型或发布，解释其对延迟、成本与可靠性的影响。",
+      ],
+      [
+        "Demonstrate recovery without losing business or metering consistency.",
+        "证明恢复过程保持业务与计量一致性。",
+      ],
+    ],
+  },
+};
+export function profile(id: number) {
+  const claimed = domains.filter((_, j) => Boolean(id & (1 << j))),
+    missing = domains.filter((_, j) => !(id & (1 << j)));
+  return {
+    count: domainCount(id),
+    qualifies: isSuperEngineer(id),
+    claimed,
+    missing,
+    definition: positionDefinitions[id],
+    problem: integrated[id]?.problem || lowerProblems[id],
+    knowledge: claimed.map((d) => [
+      d.en + " · " + d.topics[0],
+      d.zh + " · " + d.topics[1],
+    ]),
+    deliverables:
+      integrated[id]?.deliverables || claimed.map((d) => d.delivery),
+    evidence: integrated[id]?.evidence || claimed.map((d) => d.proof),
+    next: missing.length
+      ? missing.map((d) => [d.en + " · " + d.next[0], d.zh + " · " + d.next[1]])
+      : [
+          [
+            "Deepen a chosen domain and verify harder integration scenarios. Four-domain coverage alone does not imply a higher engineering level.",
+            "继续深化所选领域，验证更复杂的集成场景。覆盖四域本身不代表更高的工程水平。",
+          ],
+        ],
+  };
+}
+export const scopeCapabilities = domains.map((d) => [
+  [
+    "No engineering ownership is claimed here. Suggested next step: " +
+      d.next[0],
+    "此处未声明掌握。建议补足方向：" + d.next[1],
+  ],
+  [d.detail[0], d.detail[1]],
+]);

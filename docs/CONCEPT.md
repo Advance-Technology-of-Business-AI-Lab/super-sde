@@ -1,67 +1,68 @@
-# SuperEngineer / SuperOne · Concept proposal 0.2
+# SuperEngineer · BCIM proposal 0.6
 
-## Naming decision
+## Current definition
 
-SuperEngineer names the engineering concept. SuperOne names its visual exploration. The existing super-sde repository and Pages address remain stable. These are working names. This project makes no claim to trademark clearance or exclusive authorship of these general terms.
+A SuperEngineer has practical engineering ownership in at least three of four domains. They connect the domains they own to deliver, run and maintain working AI systems.
 
-## Definition
+SuperEngineer 在后端服务端、云服务与持续交付、AI 基础设施、模型服务平台四个核心技术域中，至少掌握三个，能够贯通相关领域，交付、运行和维护实际可用的 AI 系统。
 
-A SuperEngineer uses technical depth and AI collaboration to frame consequential problems, shape coherent systems and take responsibility for their delivery and evolution.
+This threshold is proposed by this project. It is open to discussion and is not an established industry standard, assessment result or certification. Four-domain coverage is wider coverage and does not by itself establish greater depth or engineering quality.
 
-SuperEngineer 以技术深度和 AI 协作能力定义值得解决的问题，构建连贯的系统，并对系统的交付与演进承担责任。
+## Four core domains
 
-## Four dimensions
-
-| Coordinate | Dimension | First scope | Second scope |
+| Key | Domain | Engineering boundary | Typical evidence |
 | --- | --- | --- | --- |
-| S | Systems understanding | Component | Cross-system |
-| A | AI collaboration | Direct assistance | Orchestrated work |
-| O | Lifecycle ownership | Implementation | Operate and evolve |
-| P | Problem framing | Given scope | Defined outcomes |
+| B | Backend services | APIs, durable business state, transactions, concurrency and recovery | A request replay with correct durable state |
+| C | Cloud and CI/CD | Repeatable environments, pipelines, release, observation and rollback | A clean deployment and failed-release recovery |
+| I | AI infrastructure | Model execution, accelerators, runtime performance, memory and capacity | Fixed-workload latency, throughput and memory measurements |
+| M | MaaS | Unified model access, tenants, routing, quotas, metering and cost attribution | A tenant request traced through policy and usage records |
 
-The axis choices and position labels are proposals, with no psychometric or predictive validation. They organize discussion. They are not job levels, a certification, or numerical performance measures. The reference list provides background and does not endorse this model.
+AI Infra owns how models execute and use compute resources. MaaS owns how their capabilities are exposed, allocated and governed. A simple inference endpoint alone does not establish MaaS engineering coverage.
 
-## Geometry
+For each claimed domain, explain design choices, implement working behavior, operate and recover the result, and verify it with tests, logs, measurements or an exercise. AI tools, open-source components and team collaboration can support the work. Ownership means understanding and validating the critical decisions and outputs.
 
-Vertices are every point in {−1,+1}⁴. Two vertices share an edge exactly when one coordinate differs. There are 16 vertices and 32 unique edges, with four neighbors per vertex. The left-to-right display code follows S, A, O, P. A zero denotes the first scope and one denotes the second scope. The implementation's internal integer stores S in its least significant bit. Display codes are therefore generated from coordinates rather than integer formatting.
+## Five qualifying combinations
 
-The renderer rotates in four-dimensional planes, projects into three dimensions, then uses a second perspective projection into the SVG plane. Dragging changes two viewing angles. The range control changes rotation in the S–P plane. Camera rotations do not change the underlying capability coordinates. Axis buttons change a single coordinate and therefore move to an adjacent vertex. The 1111 vertex is labeled SuperEngineer as the proposed synthesis of the four expanded scopes. Real work can occupy intermediate positions. The interface samples the poles only.
+The following are suggested profile descriptions. They do not define employment titles or a seniority ladder.
 
-## Presentation plan implemented
+| Display code | Domains | Suggested profile |
+| --- | --- | --- |
+| 1110 | B + C + I | AI systems engineer |
+| 1101 | B + C + M | Model platform engineer |
+| 1011 | B + I + M | Model service engineer |
+| 0111 | C + I + M | AI platform infrastructure engineer |
+| 1111 | B + C + I + M | Four-domain SuperEngineer |
 
-- One continuous concept page with English and Chinese text.
-- Dark research-poster typography with mint technical geometry and responsive layout.
-- Interactive tesseract, keyboard-accessible vertex selectors, scope controls and a full position index.
-- Working definition, three commitments, assumptions, limitations and related primary sources.
-- A GitHub issue link for discussion. No independent account or comment backend.
-- Pause and reset controls, reduced-motion default, and animation suspension when the browser tab is hidden.
+The other eleven positions describe smaller domain combinations and development paths. Zero means that engineering ownership is not claimed in that domain. It does not imply that a person has no knowledge of it or lacks abilities outside this model.
 
-## References
+Every selected position explains its definition, capabilities, problem, required knowledge, deliverables, verification evidence and next domain or deeper practice. The full content is maintained in src/concept/domains.ts and src/concept/positions.ts.
 
-1. Wolfram MathWorld. Tesseract. https://mathworld.wolfram.com/Tesseract.html
-2. Amershi et al. Guidelines for Human-AI Interaction. CHI 2019. https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/
-3. Marc Alvidrez. Embracing Risk. Google SRE. https://sre.google/sre-book/embracing-risk/
+## Geometry and coordinates
 
-## Appearance revision 0.3
+The diagram has sixteen vertices and thirty-two edges. A display code reads B, C, I, M from left to right. One means a domain is claimed and zero means it is not. At least three ones meet the proposed coverage rule. The geometric rendering maps zero to −1 and one to +1 in four dimensions. The count uses binary domain flags, never the sum of the geometric coordinates.
 
-Academic is the default and preserves the earlier warm-paper, dark-green, serif and fine-rule visual system. Technology is a separate art direction using a light navigation shell, an immersive violet-blue hero, sans-serif display type and translucent surfaces from the actual 24 square faces of the tesseract. Both share the same definitions and model.
+The implementation stores B in the least significant integer bit, C in the next, then I and M. Display codes are generated from the flags in that order. The qualifying integer indices are 7, 11, 13, 14 and 15.
 
-The appearance switch changes presentation without recreating the model. Selection, camera angle and pause state remain intact. The browser stores the chosen appearance under superone-appearance. An explicit ?theme=academic or ?theme=technology parameter takes precedence. Chinese text is selected with lang=zh. Storage failures fall back gracefully and do not block switching.
+A rotation changes the camera projection, not a domain claim. An edge changes a single claim. Although the visualization uses independent coordinates, real engineering domains overlap. The choice of geometry does not establish statistical independence.
 
-The two appearance choices remain visible at mobile widths. They are labeled Academic / Technology in English and 学术 / 科技 in Chinese. The active choice is exposed through aria-pressed. The initial theme is resolved before first paint.
+## Link compatibility
 
-Design references reviewed on 2026-12-26 are Google DeepMind (https://deepmind.google/), Anthropic (https://www.anthropic.com/) and NVIDIA (https://www.nvidia.com/en-us/). The direction draws on their visual hierarchy and editorial composition. No company logos, images, videos or proprietary fonts are included. The geometry and artwork are generated by this project.
+The current coordinate model is identified by model=bcim. A current link can include v=1101, model=bcim, lang=zh and theme=academic. It restores the B+C+M profile and opens its definition.
 
-## Capability annotations 0.4
+Previous releases used S/A/O/P for systems understanding, AI collaboration, lifecycle ownership and problem framing. Those remain review perspectives, rather than the current diagram axes. Old position links without model=bcim receive a visible migration notice and start at the overview position. They are not silently interpreted as current domain claims.
 
-All sixteen vertices have bilingual capability names in two ordered columns connected to the projected vertex by a plain leader line. The graph starts stationary for reading. Rotation remains available through dragging, the range control or the resume control. Selecting a vertex or its label pauses motion and opens a definition with four concrete scope-specific capability statements. The position index is an alternative selection method. The definitions describe this proposal and make no claim to an established career ladder.
+## Presentation retained
 
-The diagram spans the page to keep its annotations readable. On narrow screens only the diagram scrolls horizontally, with a visible instruction. The explanatory content below remains responsive. Labels can be activated with Enter or Space. Switching appearance preserves the current selection and open definition.
+Academic remains the default. It uses warm paper, green linework, serif typography and plain leader labels. Technology remains a separate appearance with a violet-blue hero and the projected tesseract's translucent faces. Both display the same content. Theme switching preserves selection, view angle and pause state.
 
-## Editorial identity 0.5
+The diagram starts stationary. Each vertex and label can open a definition by mouse or keyboard. On small screens only the wide diagram scrolls horizontally. The position index and five-profile list provide alternative selection methods. Original favicons, bookmark icons, social preview, chapter index and reading-progress rule remain available.
 
-The icon family uses original vector linework. Academic and technology SVG favicons follow the same geometry with distinct colors. PNG fallbacks, a multi-resolution ICO, an Apple touch icon, a monochrome pinned-tab icon and a web manifest cover browser and bookmark contexts. The 1200 × 630 social preview is original artwork rendered from the same hypercube projection.
+## Sources and interpretation
 
-The interface adds a four-axis ribbon, a sticky chapter index, a reading-progress rule, selected-position sharing and more consistent editorial spacing. These are navigation and reading aids. No third-party fonts, icon CDNs or analytics are loaded. Source assets can be regenerated with node scripts/brand-assets.mjs after npm ci; this uses Sharp from Astro's installed image pipeline.
+The linked sources document technical concepts and reference implementations. They do not introduce or validate this project's three-domain rule.
 
-Copying a position produces a URL with its four-bit v coordinate, language and appearance. Opening that link restores the selected coordinate and opens its definition. Clipboard errors expose a selectable text field rather than reporting a successful copy.
+- PostgreSQL transactions — https://www.postgresql.org/docs/current/tutorial-transactions.html
+- GitHub Actions — https://docs.github.com/en/actions/get-started/understand-github-actions
+- vLLM — https://docs.vllm.ai/en/latest/
+- LiteLLM gateway — https://docs.litellm.ai/docs/simple_proxy
+- Tesseract geometry — https://mathworld.wolfram.com/Tesseract.html

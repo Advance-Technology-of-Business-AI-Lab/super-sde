@@ -112,3 +112,46 @@ test("shared position codes round-trip every vertex and reject invalid inputs", 
   for (const invalid of [null, "", "111", "2222", "11111", "<svg>"])
     assert.equal(positionFromCode(invalid), 15);
 });
+
+test("only the four three-domain combinations and the four-domain combination qualify", async () => {
+  const { qualifyingPositions, domainCode, isSuperEngineer, domainCount } =
+    await import("../src/concept/domains.ts");
+  assert.deepEqual(qualifyingPositions.map(domainCode), [
+    "1110",
+    "1101",
+    "1011",
+    "0111",
+    "1111",
+  ]);
+  for (let i = 0; i < 16; i++)
+    assert.equal(isSuperEngineer(i), domainCount(i) >= 3);
+  assert.equal(isSuperEngineer(-1), false);
+  assert.equal(isSuperEngineer(16), false);
+  assert.equal(isSuperEngineer(1.5), false);
+});
+
+test("every position has complete bilingual content and the next step targets missing domains", async () => {
+  const { profile } = await import("../src/concept/positions.ts");
+  const { domains, isSuperEngineer } =
+    await import("../src/concept/domains.ts");
+  assert.deepEqual(
+    domains.map((d) => d.key),
+    ["B", "C", "I", "M"],
+  );
+  for (let id = 0; id < 16; id++) {
+    const p = profile(id);
+    assert.equal(p.qualifies, isSuperEngineer(id));
+    assert.equal(p.claimed.length, p.count);
+    assert.equal(p.missing.length, 4 - p.count);
+    assert.ok(p.definition.every(Boolean));
+    assert.ok(p.problem.every(Boolean));
+    assert.ok(
+      p.next.length > 0 &&
+        p.next.every((pair) => pair.length === 2 && pair.every(Boolean)),
+    );
+    if (p.qualifies) {
+      assert.ok(p.deliverables.length >= 3);
+      assert.ok(p.evidence.length >= 3);
+    }
+  }
+});

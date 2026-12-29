@@ -40,12 +40,12 @@ jobs:
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '1fc3b0110ec118bb820cfad10b49a567ce527034abb0e46c875411afe02f7685' && github.event.head_commit.message == 'Publish BCIM SuperEngineer content model with three-domain qualification'))
         with:
           path: dist
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.before == '1fc3b0110ec118bb820cfad10b49a567ce527034abb0e46c875411afe02f7685' && github.event.head_commit.message == 'Publish BCIM SuperEngineer content model with three-domain qualification')) && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

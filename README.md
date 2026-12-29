@@ -1,72 +1,67 @@
-# SuperEngineer / SuperOne · v0.5
+# SuperEngineer / SuperOne · v0.6
 
-One mind. Multiple dimensions.
+Four domains. At least three.
 
-SuperEngineer is a proposed engineering concept connecting systems understanding, AI collaboration, lifecycle ownership and problem framing. SuperOne is its interactive visual exploration.
+**SuperEngineer** is this project's proposed profile of an engineer with practical engineering ownership in at least three of backend services, cloud and CI/CD, AI infrastructure and MaaS. **SuperOne** is its visual exploration.
 
-**[Explore the concept](https://advance-technology-of-business-ai-lab.github.io/super-sde/)** · **[中文](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh)** · [Concept and model notes](docs/CONCEPT.md)
+**[中文 · 学术版](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=academic)** · **[English](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=academic)** · [Concept specification](docs/CONCEPT.md)
 
-The model is a working proposal with no validated scoring scheme. Its four axes and sixteen scenario labels are open to discussion. Related sources supply background and do not validate or endorse the model.
+## Content model
 
-## Identity and navigation
+| Key | Domain | Evidence expected |
+| --- | --- | --- |
+| B | Backend services | APIs, durable state, concurrency, transactions and recovery |
+| C | Cloud and CI/CD | Repeatable deployment, release, monitoring and rollback |
+| I | AI infrastructure | Model execution, latency, throughput, memory and capacity |
+| M | MaaS engineering | Model access, tenants, routing, quotas and usage attribution |
 
-The page includes theme-aware SVG favicons, PNG and ICO fallbacks, an Apple touch icon, a pinned-tab mark, a web manifest and a 1200 × 630 social preview. All artwork is original and hosted with the project. Regenerate it with node scripts/brand-assets.mjs after npm ci.
+For a claimed domain, explain design, implementation, operation and verification. AI assistance, open-source tools and team collaboration can support that work.
 
-Use the chapter strip to move between the diagram, definition, commitments and research notes. The thin progress line follows reading position. The four-axis ribbon links to each axis. Copy position link shares the current four-bit coordinate together with language and appearance. Opening a valid v=1000 link, for example, selects systems design and opens its definition. If clipboard access is unavailable, select and copy the displayed link.
+The five combinations 1110, 1101, 1011, 0111 and 1111 meet the proposed three-domain minimum. Every code reads B/C/I/M from left to right. Other positions describe smaller combinations and development paths. This is an open concept, not an industry standard, certification or automatic assessment of a person. Coverage does not replace evidence of depth or delivery quality.
 
-## Appearance
+The sixteen-position diagram shows capability names directly. Click a name or vertex to open its definition, concrete capabilities, problem, knowledge, deliverables, evidence and next steps. The page also introduces the five qualifying profile combinations and the distinct boundaries of AI Infra and MaaS.
 
-Academic is the default, with warm paper, green linework and serif typography. Technology has a redesigned violet-blue hero and a translucent hypercube. Use the Academic / Technology switch in the header. Your browser remembers the choice. Switching preserves the selected vertex, camera angle and pause state.
+## Appearance and navigation
 
-- [Academic](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=academic)
-- [Technology](https://advance-technology-of-business-ai-lab.github.io/super-sde/?theme=technology)
-- [中文 · 学术](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=academic)
-- [中文 · 科技](https://advance-technology-of-business-ai-lab.github.io/super-sde/?lang=zh&theme=technology)
+Academic is the default, with warm paper, green linework and serif typography. Technology provides a violet-blue hero and translucent hypercube. The header switch remembers the choice and preserves the selected position, angle and pause state.
 
-An explicit theme query overrides the saved preference. The switch updates the URL for sharing. No external fonts, imagery or analytics are loaded.
+The diagram begins stationary for reading. Drag or use the rotation controls to change the view. On mobile, scroll the diagram horizontally or use the position index. Enter and Space activate labels. Chapter links, a reading-progress rule, original favicons, touch icons and a social preview are included.
 
-## Explore
-
-Read all sixteen capability labels on a four-dimensional hypercube. Select a label or vertex to open its own definition and four concrete capability statements. The diagram starts stationary for reading and can be rotated using the controls. On mobile, scroll the wide diagram horizontally or use the position index below it. Select one of sixteen vertices or change a capability scope. Inspect its four coordinates and read the working definition, commitments and references. Keyboard users can tab to a vertex and press Enter or Space. The position index provides an alternative to the moving figure. Pause, reset and reduced-motion support are included.
+Copy position link includes model=bcim and the selected four-bit code. Opening a valid current link restores the profile and opens its definition. Old S/A/O/P links show a migration notice and require re-selection. A browser clipboard failure exposes a selectable link field.
 
 ## Develop
 
-Use Node.js 24 and npm.
+Use Node.js 24 and npm. Disable Astro CLI telemetry with ASTRO_TELEMETRY_DISABLED=1 in your environment.
 
     npm ci
     npm run dev
 
-Open the local URL printed by Astro. For production checks run these commands with ASTRO_TELEMETRY_DISABLED=1 set in your environment.
+For validation and a production preview run the following.
 
     npm run check
     npm test
     npm run build
     npm run preview
 
-Run node scripts/offline.mjs after a root build to create preview.html. This portable preview includes the same model and bilingual content.
+A root build can be exported with node scripts/offline.mjs. Regenerate brand assets with node scripts/brand-assets.mjs after npm ci. It uses Sharp from Astro's installed image pipeline.
 
 ## Source
 
-- src/concept/model.ts implements vertices, edges, four-dimensional rotation and perspective projection.
-- src/concept/positions.ts defines the sixteen capability names, definitions and scope-specific statements in both languages.
-- src/concept/labels.ts lays out the two annotation columns.
-- src/concept/theme.ts resolves appearance preferences with URL precedence and an academic default.
-- src/concept/content.ts defines the four axes, sixteen position labels, commitments and references in English and Chinese.
-- src/app.ts connects the model to the page and its controls.
-- src/style.css contains the responsive visual design.
-- scripts/model.test.mjs checks topology, rotation invariance, finite projections and content coverage.
-- docs/CONCEPT.md records the design rationale, interpretation and limitations.
+- src/concept/domains.ts defines the BCIM domains, three-domain rule and evidence expectations.
+- src/concept/positions.ts defines all sixteen positions and the five integrated delivery profiles.
+- src/concept/content.ts supplies the position titles, principles and official reference links.
+- src/concept/model.ts implements tesseract geometry and projections.
+- src/concept/labels.ts lays out the two label columns.
+- src/concept/theme.ts resolves appearance preferences.
+- src/app.ts connects the content and geometry to the static portal.
+- scripts/model.test.mjs checks geometry, domain rules, content, label layout and share-code behavior.
 
-The portal uses static Astro output with TypeScript and SVG. Starlight remains installed for compatibility with the original project. The old guide URLs return to the homepage. The old portal's navigation fragments are retired.
+Astro provides static output with TypeScript and SVG. Starlight remains installed for compatibility with the original project. The old reader URLs redirect to the homepage. No independent backend, user assessment service, external icon CDN or analytics is used.
 
-## Deployment
+## Deploy and discuss
 
-GitHub Pages hosts the site at /super-sde/. The workflow derives SITE_URL and BASE_PATH from the repository for standard github.io hosting. Pull requests and main pushes validate. Future publication is manual through workflow_dispatch on main with publish enabled. Pages must use GitHub Actions as its publishing source. Custom domains need an explicit configuration change.
+The existing GitHub Pages workflow derives SITE_URL and BASE_PATH from the repository. Pushes and pull requests validate. Future publication remains manual through workflow_dispatch on main with publish enabled. Pages must use GitHub Actions as its source.
 
-To roll back, revert the change on main, validate and publish that revision manually.
+Discuss a domain boundary, an integration case or a better evidence requirement in a [GitHub issue](https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde/issues/new?title=SuperEngineer%20BCIM%20discussion). Read CONTRIBUTING.md for source changes.
 
-## Discussion and licensing
-
-[Open a concept discussion](https://github.com/Advance-Technology-of-Business-AI-Lab/super-sde/issues/new?title=SuperEngineer%20concept%20discussion) with an argument, counterexample or alternative axis. Read CONTRIBUTING.md for source changes.
-
-Code uses Apache-2.0. Original editorial material uses CC BY 4.0. External sources retain their own terms. See LICENSE and CONTENT-LICENSE.md. SuperEngineer and SuperOne are working names and name clearance has not been assessed.
+Code is Apache-2.0. Original editorial content is CC BY 4.0. External sources retain their own terms. See LICENSE and CONTENT-LICENSE.md. Names are working names and name clearance has not been assessed.

@@ -1,3 +1,13 @@
+import {
+  definition,
+  domains,
+  assessment,
+  domainCount,
+  isSuperEngineer,
+  qualifyingPositions,
+  MODEL_ID,
+} from "./concept/domains";
+import { profile } from "./concept/positions";
 import { icon, positionFromCode } from "./concept/icons";
 import {
   capabilityNames,
@@ -31,9 +41,11 @@ function render() {
       location.hash.startsWith("#zh"),
     lang = Number(zh),
     t = (a: string, b: string) => (zh ? b : a);
-  let selected = positionFromCode(
-      new URLSearchParams(location.search).get("v"),
-    ),
+  const coordinateCurrent =
+    new URLSearchParams(location.search).get("model") === MODEL_ID;
+  let selected = coordinateCurrent
+      ? positionFromCode(new URLSearchParams(location.search).get("v"))
+      : 15,
     yaw = 0.58,
     pitch = -0.38,
     fourth = 0.2,
@@ -49,8 +61,9 @@ function render() {
  <nav class="chapter-index" aria-label="${t("On this page", "章节索引")}"><span>${icon("book")}${t("IN THIS STUDY", "本页索引")}</span>${[
    ["hyperspace", "01", t("Capability space", "能力空间")],
    ["definition", "02", t("Definition", "概念定义")],
-   ["principles", "03", t("Commitments", "工程原则")],
-   ["notes", "04", t("Notes", "研究注记")],
+   ["profiles", "03", t("Profiles", "能力组合")],
+   ["principles", "04", t("Commitments", "工程原则")],
+   ["notes", "05", t("Notes", "研究注记")],
  ]
    .map(
      ([id, n, label]) =>
@@ -58,15 +71,26 @@ function render() {
    )
    .join(
      "",
-   )}<a class="to-top" href="#concept" aria-label="${t("Back to the concept", "返回开头")}">${icon("up")}</a></nav><main><div class="edition"><span><i class="live"></i>${t("AN OPEN CONCEPT IN SOFTWARE ENGINEERING", "软件工程开放概念提案")}</span><span>CONCEPT STUDY 001　/　<span class="revision">V0.5</span></span></div>
- <section class="hero" id="concept"><div class="hero-text"><div class="eyebrow">HUMAN JUDGMENT × MACHINE INTELLIGENCE</div><h1>Super<span>Engineer<span class="period">.</span></span></h1><p class="hero-statement">${t("One mind.<br>Multiple dimensions.", "一个主体。<br>多维工程能力。")}</p><p class="hero-description">${t("A proposed model of the engineer who connects systems understanding, AI collaboration, lifecycle ownership and problem framing.", "连接系统理解、AI 协作、交付责任与问题定义，我们尝试用四个维度描述未来工程师。")}</p><a href="#hyperspace" class="enter">${t("Enter the capability space", "进入能力空间")} <span>↘</span></a><div class="hero-note"><span>SUPERONE</span><p>${t("The visual study of SuperEngineer.<br>A working concept, open to discussion.", "SuperEngineer 的可视化探索。<br>一个可供讨论、持续修订的工作概念。")}</p></div></div>
- <div class="dimension-ribbon"><div class="ribbon-caption">${icon("cube")}<span>${t("FOUR DIMENSIONS.<br>ONE ENGINEERING PRACTICE.", "四个维度。<br>同一种工程实践。")}</span></div>${axes.map((a, j) => `<a href="#axis-${a.key.toLowerCase()}" class="dimension-link">${icon(["systems", "ai", "ownership", "framing"][j])}<span><small>${a.key} / 0${j + 1}</small><strong>${zh ? a.zh : a.en}</strong></span><b>↘</b></a>`).join("")}</div>
- <div class="instrument" id="hyperspace"><div class="figure-head"><span>FIG. 01　/　THE CAPABILITY TESSERACT</span><span class="figure-tag">${vertices.length} VERTICES · ${edges.length} EDGES</span><span class="telemetry"><i class="live"></i><span id="motion-state"></span></span></div><div class="viewport" tabindex="0" role="region" aria-label="${t("Capability diagram. Scroll horizontally on small screens.", "能力图，窄屏可横向滚动查看。")}"><div class="coordinate top-left">S · A · O · P<br>ℝ⁴ → ℝ³ → ℝ²</div><div class="coordinate top-right">16 VERTICES<br>32 CONNECTIONS</div><svg id="space" viewBox="-170 -15 1240 680" role="group" aria-label="${t("Interactive tesseract. Drag to rotate; select a capability label to inspect its capability combination.", "交互式超立方体，拖动旋转，选择能力名称查看能力组合。")}"><defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7c5ff" stop-opacity=".48"/><stop offset=".5" stop-color="#8f74f3" stop-opacity=".09"/><stop offset="1" stop-color="#6a9fff" stop-opacity=".25"/></linearGradient><radialGradient id="halo"><stop stop-color="#4ae6cf" stop-opacity=".11"/><stop offset="1" stop-color="#4ae6cf" stop-opacity="0"/></radialGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="450" cy="325" r="290" fill="url(#halo)"/><g class="guides" aria-hidden="true"><path d="M80 325H820M450 55V595"/><ellipse cx="450" cy="325" rx="330" ry="245"/><circle cx="450" cy="325" r="200"/></g><g id="faces" aria-hidden="true"></g><g id="edges"></g><g id="vertices"></g><g id="leaders" aria-hidden="true"></g><g id="capability-labels"></g></svg><div class="figure-bottom"><span>${t("SELECT A CAPABILITY · DRAG TO ROTATE", "点选能力名称 · 拖动旋转 · 窄屏可横向查看")}</span><span>t = <b id="rotation-value">0.20</b> rad</span></div></div><div class="instrument-controls"><button id="motion"></button><button id="reset">${t("Reset view", "重置视角")} ↺</button><label for="fourth">${t("4D rotation", "四维旋转")}</label><input id="fourth" type="range" min="0" max="628" value="20" aria-label="${t("Rotation in the systems and problem-framing plane", "系统理解与问题定义平面的旋转角度")}"/></div><div class="figure-caption"><b>Q₄</b><p>${t("Each vertex combines four capability scopes. Edges change one scope at a time. The projection is geometric; the capability interpretation is our proposal.", "每个顶点对应四种能力范围的组合，每条边只改变一种范围。投影遵循几何规则，能力含义由本提案定义。")}</p></div></div></section>
- <section class="inspector" id="capabilities" aria-label="${t("Selected capability combination", "已选能力组合")}"><div class="selection-header"><div><div class="eyebrow">${t("SELECTED POSITION", "当前能力位置")} <span id="position-code"></span></div><h2 id="position-title"></h2><p id="position-summary" aria-live="polite"></p></div><div class="coordinates"><span>v ∈ {−1, +1}⁴</span><strong id="tuple"></strong><small>${t("Illustrative scope, qualitative model", "示意性能力范围 · 定性模型")}</small><button id="copy-position" class="copy-position">${icon("link")}<span>${t("Copy position link", "复制当前位置链接")}</span></button><span id="copy-status" class="copy-status" role="status"></span><input id="share-fallback" class="share-fallback" type="text" readonly hidden aria-label="${t("Position link to copy", "可复制的位置链接")}"/></div></div><details id="capability-detail"><summary>${t("Definition and capabilities", "展开定义与能力说明")} <span>+</span></summary><div class="capability-copy"><article><h3>${t("Working definition", "具体定义")}</h3><p id="capability-definition"></p></article><article><h3>${t("Observable capabilities", "具体能力表现")}</h3><ul id="capability-skills"></ul></article></div><p class="capability-footnote">${t("These positions describe illustrative combinations within this proposal. They are not an industry job-level standard.", "这些位置描述本提案中的示意性能力组合，不构成行业职级标准。")}</p></details><div class="axis-grid">${axes.map((a, j) => `<article class="axis" id="axis-${a.key.toLowerCase()}"><div class="axis-name"><span class="axis-letter">${icon(["systems", "ai", "ownership", "framing"][j])}</span><h3>${zh ? a.zh : a.en}</h3><span>0${j + 1}</span></div><div class="scope-toggle" role="group" aria-label="${zh ? a.zh : a.en}"><button data-axis="${j}" data-value="0">${a.low[lang]}</button><button data-axis="${j}" data-value="1">${a.high[lang]}</button></div><p>${a.detail[lang]}</p><details><summary>${t("A question to examine", "一个可检验的问题")} ↗</summary><p>${a.proof[lang]}</p></details></article>`).join("")}</div><details class="positions"><summary>${t("Browse all 16 positions", "浏览全部 16 个位置")} <span>+</span></summary><div class="position-grid">${positions.map((p, i) => `<button data-position="${i}"><span>${code(i)}</span>${p[lang]} <b>↗</b></button>`).join("")}</div></details></section>
- <section class="abstract" id="definition"><div class="section-label">02 / ${t("WORKING DEFINITION", "工作定义")}</div><div><h2>${t("An expanded scope<br>of engineering agency.", "扩展工程师的<br>行动与责任范围。")}</h2><p class="definition">${t("A SuperEngineer uses technical depth and AI collaboration to frame consequential problems, shape coherent systems and take responsibility for their delivery and evolution.", "SuperEngineer 以技术深度和 AI 协作能力定义值得解决的问题，构建连贯的系统，并对系统的交付与演进承担责任。")}</p><p>${t("The proposal treats these capabilities as connected dimensions. Their expression depends on the task, the team and the environment. Movement through the space represents a change in scope.", "本提案将这些能力视为相互联系的维度。能力如何发挥，取决于任务、团队和环境。在空间中的移动，表示职责范围发生变化。")}</p><div class="equation"><span>𝒞 = S × A × O × P</span><small>${t("Cartesian product of four qualitative dimensions. No numerical performance score is implied.", "四个定性维度的笛卡尔积，不表示数值化的绩效得分。")}</small></div></div></section>
- <section class="principles" id="principles"><div class="section-label">03 / ${t("THREE COMMITMENTS", "三项原则")}</div><div class="principle-list">${principles.map((p) => `<article><span>${p[0]}</span><div><h3>${p[1 + lang]}</h3><p>${p[3 + lang]}</p></div></article>`).join("")}</div></section>
- <section class="notes" id="notes"><div class="section-label">04 / ${t("RESEARCH NOTES", "研究注记")}</div><div><h2>${t("A proposition.<br>An invitation to examine it.", "提出一种可能。<br>邀请你一起审视。")}</h2><div class="note-columns"><article><h3>${t("Why a hypercube?", "为什么是超立方体？")}</h3><p>${t("A tesseract has four independent coordinate directions, 16 vertices and 32 edges. It offers a compact way to inspect combinations and adjacent changes. The two poles of an axis describe contrasting scopes; real work also occupies the continuum between them.", "四维超立方体包含四条独立坐标方向、16 个顶点和 32 条边。它可以紧凑地呈现组合及相邻变化。轴两端描述不同的范围，实际工作也分布在两端之间的连续空间。")}</p></article><article><h3>${t("What remains open?", "哪些问题仍然开放？")}</h3><p>${t("The choice of axes, their independence and the labels for each position remain proposals. The model has no psychometric or predictive validation. Position labels describe scenarios and do not establish job titles or levels.", "坐标轴的选择、独立性和位置命名仍属提案。模型尚无心理测量学或预测效度验证。位置名称用于描述情境，并不构成职级体系。")}</p></article></div><h3 class="refs-title">${t("Related reading", "相关阅读")}</h3><p class="reference-note">${t("These sources inform the geometry and engineering context. They do not introduce or validate the SuperEngineer model.", "以下资料提供几何与工程背景，并未提出或验证 SuperEngineer 模型。")}</p><ol class="references">${references.map((r) => `<li><span>[${r[0]}]</span><div><small>${r[1]}</small><a href="${r[3]}" target="_blank" rel="noopener">${r[2]} ↗</a><p>${r[4 + lang]}</p></div></li>`).join("")}</ol></div></section>
- <section class="invitation"><span class="section-label">OPEN QUESTION / 001</span><h2>${t("What changes when an engineer<br>can orchestrate intelligence?", "当工程师可以编排智能，<br>能力的边界会如何改变？")}</h2><p>${t("Challenge an axis. Suggest a different interpretation. Open an issue with your argument.", "质疑一个维度，提出另一种解释。欢迎在 GitHub Issue 中展开你的观点。")}</p><a class="enter" href="${repo}/issues/new?title=SuperEngineer%20concept%20discussion" target="_blank" rel="noopener">${t("Discuss the concept on GitHub", "在 GitHub 讨论这个概念")} ↗</a></section>
+   )}<a class="to-top" href="#concept" aria-label="${t("Back to the concept", "返回开头")}">${icon("up")}</a></nav><main><div class="edition"><span><i class="live"></i>${t("AN OPEN CONCEPT IN SOFTWARE ENGINEERING", "软件工程开放概念提案")}</span><span>CONCEPT STUDY 001　/　<span class="revision">V0.6</span></span></div>
+ <section class="hero" id="concept"><div class="hero-text"><div class="eyebrow">BACKEND · CLOUD · AI INFRA · MAAS</div><h1>Super<span>Engineer<span class="period">.</span></span></h1><p class="hero-statement">${t("Four domains.<br>At least three.", "四个技术域。<br>至少掌握三个。")}</p><p class="hero-description">${t("Practical engineering ownership in at least three domains: backend services, cloud and CI/CD, AI infrastructure, and MaaS. Connect them to deliver working AI systems.", "在后端服务端、云服务与 CI/CD、AI Infra、MaaS 中至少掌握三个，能够贯通相关领域，交付并维护实际可用的 AI 系统。")}</p><a href="#hyperspace" class="enter">${t("Enter the capability space", "进入能力空间")} <span>↘</span></a><div class="hero-note"><span>SUPERONE</span><p>${t("A working definition and an engineering evidence framework.<br>Proposed here, open to discussion.", "一项工作定义与工程证据框架。<br>由本项目提出，开放讨论与修订。")}</p></div></div>
+ <section class="domain-rule" aria-label="${t("The proposed qualification rule", "本提案的判断条件")}"><div><span class="section-label">THE 3-OF-4 PROPOSAL</span><h2>${t("What does engineering ownership mean?", "什么才算掌握一个技术域？")}</h2><p>${t("For every claimed domain, show design, implementation, operation and verification. AI tools, open source and team collaboration can support the work. You should be able to explain the key decisions and verify the result.", "对每个声明掌握的领域，都能说明设计、实现、运行与验证。可以使用 AI、开源组件并与团队协作，同时应能解释关键决策并验证结果。")}</p></div><ol>${assessment.map((a) => `<li><strong>${a[lang]}</strong><p>${a[2 + lang]}</p></li>`).join("")}</ol></section>${new URLSearchParams(location.search).has("v") && !coordinateCurrent ? `<p class="coordinate-notice">${t("This link used the previous S/A/O/P model. Coordinates now describe B/C/I/M. Please select a position again.", "此链接使用旧版 S/A/O/P 模型。当前坐标已更新为 B/C/I/M，请重新选择能力位置。")}</p>` : ""}<div class="dimension-ribbon"><div class="ribbon-caption">${icon("cube")}<span>${t("FOUR CORE DOMAINS.<br>THREE-DOMAIN MINIMUM.", "四个核心域。<br>三域掌握条件。")}</span></div>${axes.map((a, j) => `<a href="#axis-${a.key.toLowerCase()}" class="dimension-link">${icon(["backend", "cloud", "infrastructure", "maas"][j])}<span><small>${a.key} / 0${j + 1}</small><strong>${zh ? a.zh : a.en}</strong></span><b>↘</b></a>`).join("")}</div>
+ <div class="instrument" id="hyperspace"><div class="figure-head"><span>FIG. 01　/　THE CAPABILITY TESSERACT</span><span class="figure-tag">${vertices.length} VERTICES · ${edges.length} EDGES</span><span class="telemetry"><i class="live"></i><span id="motion-state"></span></span></div><div class="viewport" tabindex="0" role="region" aria-label="${t("Capability diagram. Scroll horizontally on small screens.", "能力图，窄屏可横向滚动查看。")}"><div class="coordinate top-left">B · C · I · M<br>ℝ⁴ → ℝ³ → ℝ²</div><div class="coordinate top-right">16 VERTICES<br>32 CONNECTIONS</div><svg id="space" viewBox="-170 -15 1240 680" role="group" aria-label="${t("Interactive tesseract. Drag to rotate; select a capability label to inspect its capability combination.", "交互式超立方体，拖动旋转，选择能力名称查看能力组合。")}"><defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7c5ff" stop-opacity=".48"/><stop offset=".5" stop-color="#8f74f3" stop-opacity=".09"/><stop offset="1" stop-color="#6a9fff" stop-opacity=".25"/></linearGradient><radialGradient id="halo"><stop stop-color="#4ae6cf" stop-opacity=".11"/><stop offset="1" stop-color="#4ae6cf" stop-opacity="0"/></radialGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="450" cy="325" r="290" fill="url(#halo)"/><g class="guides" aria-hidden="true"><path d="M80 325H820M450 55V595"/><ellipse cx="450" cy="325" rx="330" ry="245"/><circle cx="450" cy="325" r="200"/></g><g id="faces" aria-hidden="true"></g><g id="edges"></g><g id="vertices"></g><g id="leaders" aria-hidden="true"></g><g id="capability-labels"></g></svg><div class="qualification-legend"><span class="legend-qualified">● ${t("Meets the proposal · 3 or 4 domains", "符合本提案条件 · 三域或四域")}</span><span>○ ${t("Other combinations · development paths", "其他组合 · 能力发展路径")}</span></div><div class="figure-bottom"><span>${t("SELECT A CAPABILITY · DRAG TO ROTATE", "点选能力名称 · 拖动旋转 · 窄屏可横向查看")}</span><span>t = <b id="rotation-value">0.20</b> rad</span></div></div><div class="instrument-controls"><button id="motion"></button><button id="reset">${t("Reset view", "重置视角")} ↺</button><label for="fourth">${t("4D rotation", "四维旋转")}</label><input id="fourth" type="range" min="0" max="628" value="20" aria-label="${t("Rotation in the backend and MaaS plane", "后端与 MaaS 平面的旋转角度")}"/></div><div class="figure-caption"><b>Q₄</b><p>${t("Read bits from left to right as B / C / I / M. One means engineering ownership is claimed; zero means it is not claimed. Five positions meet the three-domain minimum in this proposal.", "从左到右读取 B / C / I / M，1 表示声明掌握，0 表示未声明掌握。五个位置满足本提案的三域条件。")}</p></div></div></section>
+ <section class="inspector" id="capabilities" aria-label="${t("Selected capability combination", "已选能力组合")}"><div class="selection-header"><div><div class="eyebrow">${t("SELECTED POSITION", "当前能力位置")} <span id="position-code"></span></div><h2 id="position-title"></h2><p id="position-summary" aria-live="polite"></p><span id="qualification-status" class="qualification-status"></span></div><div class="coordinates"><span>${t("Geometry", "几何坐标")} · v ∈ {−1, +1}⁴</span><strong id="tuple"></strong><small>${t("B / C / I / M · illustrative combination", "B / C / I / M · 示意性能力组合")}</small><button id="copy-position" class="copy-position">${icon("link")}<span>${t("Copy position link", "复制当前位置链接")}</span></button><span id="copy-status" class="copy-status" role="status"></span><input id="share-fallback" class="share-fallback" type="text" readonly hidden aria-label="${t("Position link to copy", "可复制的位置链接")}"/></div></div><details id="capability-detail"><summary>${t("Definition and capabilities", "展开定义与能力说明")} <span>+</span></summary><div class="capability-copy"><article><h3>${t("Working definition", "具体定义")}</h3><p id="capability-definition"></p></article><article><h3>${t("Observable capabilities", "具体能力表现")}</h3><ul id="capability-skills"></ul></article></div><div class="profile-depth" id="profile-depth"></div><p class="capability-footnote">${t("These positions describe illustrative combinations within this proposal. They are not an industry job-level standard.", "这些位置描述本提案中的示意性能力组合，不构成行业职级标准。")}</p></details><div class="axis-grid">${axes.map((a, j) => `<article class="axis" id="axis-${a.key.toLowerCase()}"><div class="axis-name"><span class="axis-letter">${icon(["backend", "cloud", "infrastructure", "maas"][j])}</span><h3>${zh ? a.zh : a.en}</h3><span>0${j + 1}</span></div><div class="scope-toggle" role="group" aria-label="${zh ? a.zh : a.en}"><button data-axis="${j}" data-value="0">${a.low[lang]}</button><button data-axis="${j}" data-value="1">${a.high[lang]}</button></div><p>${a.detail[lang]}</p><dl class="domain-syllabus"><dt>${t("Core knowledge", "关键知识")}</dt><dd>${a.topics[lang]}</dd><dt>${t("Typical deliverable", "典型交付物")}</dt><dd>${a.delivery[lang]}</dd></dl><details><summary>${t("Verification evidence", "验证证据")} ↗</summary><p>${a.proof[lang]}</p></details></article>`).join("")}</div><div class="domain-boundary"><p><strong>AI Infra</strong> ${t("owns model execution and compute efficiency.", "负责模型执行与计算资源效率。")}</p><p><strong>MaaS</strong> ${t("owns model access, allocation and governance.", "负责模型能力的接入、分配与治理。")}</p></div><details class="positions"><summary>${t("Browse all 16 positions", "浏览全部 16 个位置")} <span>+</span></summary><div class="position-grid">${positions.map((p, i) => `<button data-position="${i}"><span>${code(i)}</span>${p[lang]} <b>↗</b></button>`).join("")}</div></details></section>
+ <section class="abstract" id="definition"><div class="section-label">02 / ${t("WORKING DEFINITION", "工作定义")}</div><div><h2>${t("Three domains.<br>One connected delivery.", "至少三个技术域，<br>贯通一次工程交付。")}</h2><p class="definition">${definition[lang]}</p><p>${t("The three-domain threshold is this project’s proposed definition. Systems thinking, collaboration, ownership and problem framing remain review perspectives across the four technical domains. Coverage alone does not measure depth or delivery quality.", "三域条件是本项目提出的工作定义。系统理解、协作、责任和问题定义，继续作为跨域评审视角。覆盖范围本身不代表技术深度或交付质量。")}</p><div class="equation"><span>B + C + I + M ≥ 3</span><small>${t("Each term is 1 when engineering ownership is claimed and 0 otherwise. The diagram maps 0 to −1 and 1 to +1. This is a coverage rule, not a performance score.", "每一项在声明掌握时取 1，否则取 0。图中将 0 映射为 −1、1 映射为 +1。这是覆盖条件，不是绩效得分。")}</small></div></div></section>
+ <section class="qualifying-profiles" id="profiles"><div class="section-label">03 / ${t("FIVE QUALIFYING COMBINATIONS", "五种符合条件的组合")}</div><div><h2>${t("Different paths.<br>A shared delivery criterion.", "不同的技术路径，<br>共同的交付要求。")}</h2><p>${t("Four three-domain combinations and one four-domain combination meet the proposal. Select a profile for its problem, knowledge, deliverables, evidence and next steps. These labels are suggested descriptions rather than a career ladder.", "四种三域组合和一种四域组合满足本提案条件。选择一个组合，查看其问题、知识、交付物、验证证据与补足方向。以下名称是建议描述，不是职级体系。")}</p><div class="qualifying-list">${qualifyingPositions
+   .map(
+     (id) =>
+       `<button data-profile="${id}"><span class="profile-code">${code(id)}</span><span><strong>${positions[id][lang]}</strong><small>${domains
+         .filter((_, j) => id & (1 << j))
+         .map((d) => d.short[lang])
+         .join(
+           " · ",
+         )}</small></span><span>${domainCount(id)}/4 ↗</span></button>`,
+   )
+   .join("")}</div></div></section>
+ <section class="principles" id="principles"><div class="section-label">04 / ${t("THREE COMMITMENTS", "三项原则")}</div><div class="principle-list">${principles.map((p) => `<article><span>${p[0]}</span><div><h3>${p[1 + lang]}</h3><p>${p[3 + lang]}</p></div></article>`).join("")}</div></section>
+ <section class="notes" id="notes"><div class="section-label">05 / ${t("RESEARCH NOTES", "研究注记")}</div><div><h2>${t("A proposition.<br>An invitation to examine it.", "提出一种可能。<br>邀请你一起审视。")}</h2><div class="note-columns"><article><h3>${t("Why a hypercube?", "为什么是超立方体？")}</h3><p>${t("A tesseract displays all sixteen binary combinations of B, C, I and M. An edge changes one domain claim. Engineering domains overlap in real work; independent coordinates are a visualization choice, not evidence that the domains are statistically independent.", "超立方体展示 B、C、I、M 的 16 种二元组合，每条边改变一个领域的声明。真实工程中的技术域存在交叉，独立坐标只是可视化选择，不表示各域在统计上相互独立。")}</p></article><article><h3>${t("What remains open?", "哪些问题仍然开放？")}</h3><p>${t("The domain boundaries, the three-domain threshold and the suggested profile names remain open to revision. This page is a concept discussion, not an assessment service or certification. A project, measurements and a failure exercise can provide evidence for a domain claim.", "技术域边界、三域条件和组合名称都可以修订。本页用于概念交流，不提供评测或认证。实际项目、测量结果和故障演练可作为领域声明的证据。")}</p></article></div><h3 class="refs-title">${t("Related reading", "相关阅读")}</h3><p class="reference-note">${t("These sources inform the geometry and engineering context. They do not introduce or validate the SuperEngineer model.", "以下资料提供几何与工程背景，并未提出或验证 SuperEngineer 模型。")}</p><ol class="references">${references.map((r) => `<li><span>[${r[0]}]</span><div><small>${r[1]}</small><a href="${r[3]}" target="_blank" rel="noopener">${r[2]} ↗</a><p>${r[4 + lang]}</p></div></li>`).join("")}</ol></div></section>
+ <section class="invitation"><span class="section-label">OPEN QUESTION / 001</span><h2>${t("Which three domains<br>can you connect in practice?", "你能在一次实际交付中，<br>贯通哪三个技术域？")}</h2><p>${t("Discuss a domain boundary, a three-domain case or the evidence that should count.", "欢迎讨论技术域边界、三域交付案例，以及什么证据能够说明掌握。")}</p><a class="enter" href="${repo}/issues/new?title=SuperEngineer%20concept%20discussion" target="_blank" rel="noopener">${t("Discuss the concept on GitHub", "在 GitHub 讨论这个概念")} ↗</a></section>
  </main><footer><span class="footer-brand">${icon("cube")}SUPERONE <span class="muted">/</span> SUPERENGINEER</span><span>${t("A conceptual proposal by", "概念提案来自")} <a href="https://github.com/Advance-Technology-of-Business-AI-Lab">Advance Technology of Business AI Lab</a></span><a href="${repo}">SOURCE ↗</a></footer>`;
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const svg = $("#space") as unknown as SVGSVGElement;
@@ -129,7 +153,8 @@ function render() {
     g.setAttribute("aria-label", capabilityNames[i][lang]);
     g.setAttribute("aria-controls", "capability-detail");
     g.classList.add("capability-label");
-    g.innerHTML = `<rect x="-224" y="-23" width="224" height="46"/><text class="label-code" y="-4">${code(i)}</text><text class="label-name" y="17">${capabilityNames[i][lang]}</text>`;
+    g.classList.toggle("qualifying", isSuperEngineer(i));
+    g.innerHTML = `<rect x="-224" y="-23" width="224" height="46"/><text class="label-code" y="-4">${code(i)}${isSuperEngineer(i) ? " · 3+" : ""}</text><text class="label-name" y="17">${capabilityNames[i][lang]}</text>`;
     g.onclick = () => choose(i, true);
     g.onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -145,6 +170,7 @@ function render() {
     g.setAttribute("role", "button");
     g.setAttribute("tabindex", "0");
     g.classList.add("vertex");
+    g.classList.toggle("qualifying", isSuperEngineer(i));
     g.innerHTML = `<circle class="hit" r="23"/><circle class="node-aura" r="11"/><circle class="node" r="4"/>`;
     g.addEventListener("click", () => choose(i, true));
     g.addEventListener("keydown", (e) => {
@@ -201,16 +227,29 @@ function render() {
       "(" +
       vertices[selected].map((v) => (v > 0 ? "+1" : "−1")).join(", ") +
       ")";
-    $("#position-summary").textContent =
-      selected === 15
-        ? t(
-            "The proposed synthesis: reason across systems, orchestrate AI, own the lifecycle and define the problem.",
-            "本提案的综合位置：跨系统思考、编排 AI、承担全周期责任，并定义问题。",
-          )
-        : t(
-            "A scenario combining the four scopes below. Select a pole to move along one dimension.",
-            "这个情境由下面四种能力范围组合而成。选择轴的另一端，沿对应维度移动。",
-          );
+    const current = profile(selected);
+    $("#position-summary").textContent = current.count
+      ? current.claimed.map((d) => d.short[lang]).join(" · ")
+      : t(
+          "No engineering ownership is claimed in this model.",
+          "尚未声明在本模型中掌握某一技术域。",
+        );
+    $("#qualification-status").textContent = current.qualifies
+      ? t(
+          `${current.count}/4 domains · meets the proposed definition`,
+          `${current.count}/4 域 · 符合本提案定义`,
+        )
+      : t(
+          `${current.count}/4 domains · development path`,
+          `${current.count}/4 域 · 能力发展路径`,
+        );
+    $("#qualification-status").classList.toggle("qualified", current.qualifies);
+    const items = (ps: string[][]) =>
+      ps.length
+        ? ps.map((p) => `<li>${p[lang]}</li>`).join("")
+        : `<li>${t("Select a first domain to establish engineering evidence.", "先选择一个领域，建立工程证据。")}</li>`;
+    $("#profile-depth").innerHTML =
+      `<article><h3>${t("Problem to solve", "能够解决的问题")}</h3><p>${current.problem[lang]}</p></article><article><h3>${t("Required knowledge", "必需知识")}</h3><ul>${items(current.knowledge)}</ul></article><article><h3>${t("Typical deliverables", "典型交付物")}</h3><ul>${items(current.deliverables)}</ul></article><article><h3>${t("Verification evidence", "验证证据")}</h3><ul>${items(current.evidence)}</ul></article><article class="next-domain"><h3>${t("Next domain or deeper practice", "下一步补足或深化")}</h3><ul>${items(current.next)}</ul></article>`;
     for (const b of app.querySelectorAll<HTMLButtonElement>("[data-axis]")) {
       const j = Number(b.dataset.axis),
         value = Number(b.dataset.value);
@@ -223,6 +262,11 @@ function render() {
       b.setAttribute(
         "aria-pressed",
         String(Number(b.dataset.position) === selected),
+      );
+    for (const b of app.querySelectorAll<HTMLButtonElement>("[data-profile]"))
+      b.setAttribute(
+        "aria-pressed",
+        String(Number(b.dataset.profile) === selected),
       );
     nodes.forEach((n, i) => {
       n.classList.toggle("selected", i === selected);
@@ -320,6 +364,10 @@ function render() {
     };
   for (const b of app.querySelectorAll<HTMLButtonElement>("[data-position]"))
     b.onclick = () => choose(Number(b.dataset.position), true);
+  for (const button of app.querySelectorAll<HTMLButtonElement>(
+    "[data-profile]",
+  ))
+    button.onclick = () => choose(Number(button.dataset.profile), true);
   $("#language").onclick = () => {
     const u = new URL(location.href);
     if (zh) u.searchParams.delete("lang");
@@ -389,11 +437,18 @@ function render() {
     },
     { rootMargin: "-15% 0px -55% 0px", threshold: 0 },
   );
-  for (const id of ["hyperspace", "definition", "principles", "notes"])
+  for (const id of [
+    "hyperspace",
+    "definition",
+    "profiles",
+    "principles",
+    "notes",
+  ])
     chapterObserver.observe($("#" + id));
   $("#copy-position").onclick = async () => {
     const url = new URL(location.href);
     url.searchParams.set("v", code(selected));
+    url.searchParams.set("model", MODEL_ID);
     url.searchParams.set("theme", theme);
     url.hash = "capabilities";
     const fallback = $("#share-fallback") as HTMLInputElement;
@@ -435,7 +490,10 @@ function render() {
       ),
     );
   });
-  if (/^[01]{4}$/.test(new URLSearchParams(location.search).get("v") || ""))
+  if (
+    coordinateCurrent &&
+    /^[01]{4}$/.test(new URLSearchParams(location.search).get("v") || "")
+  )
     ($("#capability-detail") as HTMLDetailsElement).open = true;
   update();
   paint();
@@ -450,6 +508,7 @@ function render() {
         "principles",
         "notes",
         "capabilities",
+        "profiles",
       ].includes(id)
     )
       document
